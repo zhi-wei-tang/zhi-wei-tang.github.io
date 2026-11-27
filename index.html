@@ -94,8 +94,9 @@
     --band-accent: #f07a5c;
     --grain: .05;
     --qing: #3e6471;
-    --wash-ink: 7%;
-    --wash-seal: 9%;
+    --wash-warm: rgb(232 196 150 / .35);
+    --wash-cool: rgb(62 100 113 / .12);
+    --ridge: var(--ink);
     --grain-invert: 0;
     --max: 1200px;
     --gutter: clamp(16px, 4vw, 40px);
@@ -113,7 +114,7 @@
       --rule: #292724; --rule-strong: #3b3833;
       --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
       --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
-      --grain: .04; --grain-invert: 1; --wash-ink: 4%; --wash-seal: 11%; --qing: #8db4c0;
+      --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0;
     }
   }
   :root[data-theme="dark"] {
@@ -123,23 +124,21 @@
     --rule: #292724; --rule-strong: #3b3833;
     --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
     --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
-    --grain: .04; --grain-invert: 1; --wash-ink: 4%; --wash-seal: 11%; --qing: #8db4c0;
+    --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-wrap: break-word; }
   /* Paper grain behind everything. */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); filter: invert(var(--grain-invert)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-  /* Ink wash: three very faint blots of ink and seal red that drift slowly behind the page. */
-  .ink { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
-  .ink i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
-  .ink i:nth-child(1) { top: -18vmax; left: -14vmax; width: 62vmax; height: 52vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) var(--wash-ink), transparent), transparent); animation: drift-a 70s ease-in-out infinite alternate; }
-  .ink i:nth-child(2) { top: 8vmax; right: -20vmax; width: 56vmax; height: 60vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--seal) var(--wash-seal), transparent), transparent); animation: drift-b 86s ease-in-out infinite alternate; }
-  .ink i:nth-child(3) { bottom: -24vmax; left: 18vmax; width: 70vmax; height: 48vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) var(--wash-ink), transparent), transparent); animation: drift-c 100s ease-in-out infinite alternate; }
-  @keyframes drift-a { to { transform: translate(18vmax, 14vmax) rotate(25deg) scale(1.15); } }
-  @keyframes drift-b { to { transform: translate(-16vmax, 20vmax) rotate(-30deg) scale(.85); } }
-  @keyframes drift-c { to { transform: translate(-12vmax, -18vmax) rotate(20deg) scale(1.2); } }
+  /* Rice paper: a warm-to-cool wash, with paper fibres drawn by script into a tile (inverted in dark mode). */
+  .paper { position: fixed; inset: 0; z-index: -3; pointer-events: none; background: radial-gradient(120% 80% at 15% 0%, var(--wash-warm), transparent 55%), radial-gradient(100% 70% at 100% 100%, var(--wash-cool), transparent 60%); }
+  .paper::before { content: ""; position: absolute; inset: 0; background-image: var(--fibre, none); filter: invert(var(--grain-invert)); }
+  /* Ink landscape behind the first screen: far ridges and a pale sun, drawn by script, fading into the paper below. */
+  .scape { position: absolute; inset: 0 0 auto; z-index: -2; height: max(820px, 115vh); overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+  .scape svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; will-change: transform; }
+  .scape .sun { fill: var(--seal); opacity: .16; }
+  .scape .ridge { fill: var(--ridge); }
   h1, h2, h3 { font-weight: 400; text-wrap: balance; }
   p { text-wrap: pretty; }
   .nw { white-space: nowrap; }
@@ -238,20 +237,19 @@
   .portrait-blank { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--rule-strong); }
   .portrait.has-photo .portrait-blank { display: none; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: clamp(32px, 4.5vw, 60px); }
-  /* Phone order: intro, photos, Now, latest. Desktop: intro and latest on the left, Now on the right, the photo strip full width below. */
+  /* Phone order: intro, Now, latest. Desktop: intro and latest on the left, Now on the right. */
   @media (min-width: 960px) {
-    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr auto; grid-template-areas: "intro now" "latest now" "photos photos"; gap: 40px clamp(40px, 5vw, 72px); }
+    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; grid-template-areas: "intro now" "latest now"; gap: 40px clamp(40px, 5vw, 72px); }
     .intro { grid-area: intro; }
-    .hero-photos { grid-area: photos; }
     .now { grid-area: now; align-self: start; }
     .latest { grid-area: latest; align-self: start; }
   }
   /* Life photos: two rows drifting slowly in opposite directions. Hover or focus stops them; click opens the photo. */
-  .hero-photos { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 4px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .life-photos { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 4px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   .photo-row { overflow: hidden; }
   .photo-track { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0 10px 0 0; list-style: none; animation: photo-drift var(--drift, 80s) linear infinite; }
   .photo-row + .photo-row .photo-track { animation-direction: reverse; }
-  .hero-photos:hover .photo-track, .hero-photos:focus-within .photo-track, .hero-photos.is-paused .photo-track { animation-play-state: paused; }
+  .life-photos:hover .photo-track, .life-photos:focus-within .photo-track, .life-photos.is-paused .photo-track { animation-play-state: paused; }
   @keyframes photo-drift { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .photo-track > [aria-hidden="true"] { display: none; } }
   html:has(.lightbox[open]) { overflow: hidden; }
@@ -259,7 +257,7 @@
   .photo-tile { display: block; height: clamp(130px, 15vw, 200px); padding: 0; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--sunken); cursor: zoom-in; }
   .photo-tile img { display: block; width: auto; height: 100%; transition: transform .6s ease, filter .6s ease; }
   .photo-tile:hover img, .photo-tile:focus-visible img { transform: scale(1.06); }
-  .hero-photos:hover .photo-tile:not(:hover) img { filter: saturate(.75) brightness(.96); }
+  .life-photos:hover .photo-tile:not(:hover) img { filter: saturate(.75) brightness(.96); }
   /* Before photos load (or without JavaScript): three blank tiles. */
   .photo-tile.is-blank { position: relative; width: clamp(100px, 11vw, 150px); cursor: default; }
   .snap-blank { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; fill: none; stroke: var(--rule-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
@@ -453,6 +451,7 @@
   /* Off hours */
   .off { max-width: 26ch; margin: 0; color: var(--ink); font: 400 clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem)/1.25 var(--serif); letter-spacing: -0.006em; }
   .off em { color: var(--accent); }
+  .off-body { display: grid; gap: clamp(28px, 3.5vw, 44px); min-width: 0; }
 
   /* Contact band */
   .band { position: relative; margin-top: clamp(72px, 10vw, 140px); background: var(--band); color: var(--band-ink); }
@@ -503,7 +502,6 @@
   .can-reveal .cta li:nth-child(1) { animation-delay: .48s; }
   .can-reveal .cta li:nth-child(2) { animation-delay: .54s; }
   .can-reveal .cta li:nth-child(3) { animation-delay: .6s; }
-  .can-reveal .hero-photos { animation: rise 1s cubic-bezier(.2, .7, .2, 1) .35s both; }
   .can-reveal .now { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .62s both; }
   .can-reveal .latest-k { animation-delay: .7s; }
   .can-reveal .latest li:nth-child(1) { animation-delay: .78s; }
@@ -536,12 +534,12 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .pulse, .ink i, .eq i, .photo-track { animation: none; }
+    .pulse, .eq i, .photo-track { animation: none; }
     .photo-row { overflow-x: auto; }
   }
   @media print {
     body { background: #fff; color: #000; }
-    body::before, .ink, .hills, .page-toc, .lightbox, .site-header, .skip, .needs-js, .copy, .pulse { display: none !important; }
+    .paper, .scape, .hills, .page-toc, .lightbox, .site-header, .skip, .needs-js, .copy, .pulse { display: none !important; }
     .reveal, .reveal * { opacity: 1 !important; filter: none !important; transform: none !important; translate: none !important; scale: none !important; clip-path: none !important; }
     /* Keep each section title on the same page as what follows it. */
     .section-inner { display: block; }
@@ -556,7 +554,8 @@
 </style>
 </head>
 <body>
-<div class="ink" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="paper" aria-hidden="true"></div>
+<div class="scape" aria-hidden="true"></div>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
 
 <header class="site-header">
@@ -614,24 +613,6 @@
           <li><a class="btn" href="Zhiwei_Tang_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span class="en">Résumé (PDF)</span><span class="zh" lang="zh-CN">简历（PDF）</span></a></li>
         </ul>
       </div>
-      <!-- Life photos: list them in #photo-list just below (put the files in the photos folder). Two rows drift slowly; click a photo to open it. -->
-      <section class="hero-photos" aria-label="Life photos" data-zh-label="生活照片" data-photos>
-        <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
-        <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
-        <button class="icon-btn photo-pause needs-js" type="button" data-photo-pause aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg></button>
-      </section>
-      <!-- One entry per photo: "src" is the file, "en" and "zh" describe it (read out by screen readers). Optional "pos" (e.g. "50% 20%") moves the crop. -->
-      <script type="application/json" id="photo-list">
-      [
-        {"src": "photos/0e5f18cdd2e0fa65e87699980b0d249d.jpg", "en": "Sipping watermelon juice in a café", "zh": "在咖啡馆喝西瓜汁"},
-        {"src": "photos/47a61b6a150003a24ead9e4ef56748b0.jpg", "en": "Coffee in hand on a Paris-style street corner", "zh": "拿着咖啡站在巴黎风格的街角"},
-        {"src": "photos/4a4594921d74251cdfb3c918efc429f3.jpg", "en": "In a shirt and tie in front of a colourful carousel", "zh": "穿着衬衫领带站在彩色旋转木马前"},
-        {"src": "photos/a080a2c28456721552504e97af44f2ce.jpg", "en": "In my graduation gown, reading by a classroom window", "zh": "穿着学位服在教室窗边看书"},
-        {"src": "photos/9d799fe265ac6d4a35ca9890afe09b63.jpg", "en": "Holding up my graduation cap by a lake below snowy mountains", "zh": "在雪山下的湖边举起学位帽"},
-        {"src": "photos/b81a1778cc70dd3e9fa3a38c13f335fb.jpg", "en": "On the rocks by the sea at sunset", "zh": "傍晚站在海边的礁石上"},
-        {"src": "photos/be6eaecb67218ac72a4e55bfd7bee4ef.jpg", "en": "Holding a lamb on a grassland below snowy mountains", "zh": "在雪山下的草原上抱着小羊"}
-      ]
-      </script>
       <!-- Now: edit the rows below and the "Updated" date when things change. The clock, GitHub, music and weather rows fill in by themselves. -->
       <section class="now" aria-labelledby="now-title">
         <div class="now-head">
@@ -835,7 +816,27 @@
   <section class="wrap" id="off-hours" aria-labelledby="off-hours-title">
     <div class="section-inner">
       <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">05</span><span class="zh" lang="zh-CN">伍</span></span><h2 id="off-hours-title"><span class="en">Off hours</span><span class="zh" lang="zh-CN">闲暇</span></h2></header>
-      <p class="off reveal"><span class="en">My playlist is a mix of <em>K-pop</em> and <em>Chinese guofeng</em> music. I also like experimenting in the kitchen, exploring parks and traveling.</span><span class="zh" lang="zh-CN">我的歌单里混着 <em>K-pop</em> 和<em>国风</em>音乐。我也喜欢在厨房里做些新尝试、逛公园，还有旅行。</span></p>
+      <div class="off-body">
+        <p class="off reveal"><span class="en">My playlist is a mix of <em>K-pop</em> and <em>Chinese guofeng</em> music. I also like experimenting in the kitchen, exploring parks and traveling.</span><span class="zh" lang="zh-CN">我的歌单里混着 <em>K-pop</em> 和<em>国风</em>音乐。我也喜欢在厨房里做些新尝试、逛公园，还有旅行。</span></p>
+        <!-- Life photos: list them in #photo-list just below (put the files in the photos folder). Two rows drift slowly; click a photo to open it. -->
+        <section class="life-photos reveal" aria-label="Life photos" data-zh-label="生活照片" data-photos>
+          <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
+          <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
+          <button class="icon-btn photo-pause needs-js" type="button" data-photo-pause aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg></button>
+        </section>
+        <!-- One entry per photo: "src" is the file, "en" and "zh" describe it (read out by screen readers). Optional "pos" (e.g. "50% 20%") moves the crop. -->
+        <script type="application/json" id="photo-list">
+        [
+          {"src": "photos/0e5f18cdd2e0fa65e87699980b0d249d.jpg", "en": "Sipping watermelon juice in a café", "zh": "在咖啡馆喝西瓜汁"},
+          {"src": "photos/47a61b6a150003a24ead9e4ef56748b0.jpg", "en": "Coffee in hand on a Paris-style street corner", "zh": "拿着咖啡站在巴黎风格的街角"},
+          {"src": "photos/4a4594921d74251cdfb3c918efc429f3.jpg", "en": "In a shirt and tie in front of a colourful carousel", "zh": "穿着衬衫领带站在彩色旋转木马前"},
+          {"src": "photos/a080a2c28456721552504e97af44f2ce.jpg", "en": "In my graduation gown, reading by a classroom window", "zh": "穿着学位服在教室窗边看书"},
+          {"src": "photos/9d799fe265ac6d4a35ca9890afe09b63.jpg", "en": "Holding up my graduation cap by a lake below snowy mountains", "zh": "在雪山下的湖边举起学位帽"},
+          {"src": "photos/b81a1778cc70dd3e9fa3a38c13f335fb.jpg", "en": "On the rocks by the sea at sunset", "zh": "傍晚站在海边的礁石上"},
+          {"src": "photos/be6eaecb67218ac72a4e55bfd7bee4ef.jpg", "en": "Holding a lamb on a grassland below snowy mountains", "zh": "在雪山下的草原上抱着小羊"}
+        ]
+        </script>
+      </div>
     </div>
   </section>
 </main>
@@ -1485,6 +1486,89 @@
       setTimeout(play, 400);
     }, { threshold: 0.4 });
     io.observe(fig);
+  })();
+</script>
+<script>
+  // Background: rice-paper fibres (one tile, drawn once) and the ink landscape behind the first screen.
+  (() => {
+    const rand = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const paper = document.querySelector('.paper');
+    if (paper) {
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = 512;
+      const t = tile.getContext('2d');
+      const r = rand(99);
+      for (let i = 0; i < 900; i++) {
+        const x = r() * 512, y = r() * 512, len = 6 + r() * 34, ang = r() * Math.PI;
+        t.strokeStyle = `rgba(28,27,24,${(.025 + r() * .05).toFixed(3)})`;
+        t.lineWidth = .4 + r() * .7;
+        t.beginPath();
+        t.moveTo(x, y);
+        t.quadraticCurveTo(x + Math.cos(ang) * len / 2 + (r() - .5) * 6, y + Math.sin(ang) * len / 2 + (r() - .5) * 6, x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        t.stroke();
+      }
+      for (let i = 0; i < 2600; i++) { t.fillStyle = `rgba(28,27,24,${(r() * .05).toFixed(3)})`; t.fillRect(r() * 512, r() * 512, 1, 1); }
+      paper.style.setProperty('--fibre', `url(${tile.toDataURL()})`);
+    }
+
+    const scape = document.querySelector('.scape');
+    if (!scape) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    // A ridge line by midpoint displacement, closed down to the bottom of a 1600×1000 box.
+    const ridge = (seed, base, amp, rough) => {
+      const r = rand(seed);
+      let pts = [0, 1];
+      let vals = [base + (r() - .5) * amp, base + (r() - .5) * amp];
+      for (let depth = 0, a = amp; depth < 7; depth++, a *= rough) {
+        const np = [], nv = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          np.push(pts[i]); nv.push(vals[i]);
+          np.push((pts[i] + pts[i + 1]) / 2); nv.push((vals[i] + vals[i + 1]) / 2 + (r() - .5) * a);
+        }
+        np.push(pts[pts.length - 1]); nv.push(vals[vals.length - 1]);
+        pts = np; vals = nv;
+      }
+      let d = `M0 1000 L0 ${vals[0].toFixed(1)}`;
+      pts.forEach((p, i) => { d += ` L${(p * 1600).toFixed(1)} ${vals[i].toFixed(1)}`; });
+      return d + ' L1600 1000 Z';
+    };
+    const layer = (speed, inner) => {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 1600 1000');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+      svg.dataset.speed = speed;
+      svg.innerHTML = inner;
+      scape.appendChild(svg);
+    };
+    layer(.02, '<circle class="sun" cx="1220" cy="330" r="70"/>');
+    [
+      { seed: 7, base: 520, amp: 260, rough: .55, op: .07, speed: .05 },
+      { seed: 19, base: 620, amp: 220, rough: .52, op: .1, speed: .12 },
+      { seed: 31, base: 720, amp: 180, rough: .5, op: .14, speed: .2 },
+      { seed: 53, base: 840, amp: 140, rough: .48, op: .2, speed: .3 },
+    ].forEach((l, i) => layer(l.speed, `
+      <defs>
+        <linearGradient id="scape-fade${i}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".45" stop-color="#fff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="scape-mask${i}"><rect width="1600" height="1000" fill="url(#scape-fade${i})" transform="translate(0 ${l.base - 260})"/></mask>
+        <filter id="scape-soft${i}"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="${l.seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${18 - i * 3}"/><feGaussianBlur stdDeviation="${2.5 - i * .5}"/></filter>
+      </defs>
+      <path class="ridge" d="${ridge(l.seed, l.base, l.amp, l.rough)}" opacity="${l.op}" mask="url(#scape-mask${i})" filter="url(#scape-soft${i})"/>`));
+
+    // Parallax: nearer ridges sink faster as the page scrolls; stops once the landscape is out of view.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const svgs = [...scape.querySelectorAll('svg')];
+    let queued = false;
+    const move = () => {
+      queued = false;
+      const y = Math.min(scrollY, scape.offsetHeight);
+      svgs.forEach((s) => { s.style.transform = `translateY(${(y * s.dataset.speed).toFixed(1)}px)`; });
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+    move();
   })();
 </script>
 </body>
