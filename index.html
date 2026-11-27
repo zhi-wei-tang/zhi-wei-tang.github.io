@@ -220,11 +220,14 @@
   .hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(56px, 8vw, 112px); }
   .eyebrow { margin: 0 0 18px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
   .name { margin: 0; color: var(--ink); font: 400 clamp(3rem, 1.4rem + 8.4vw, 8.4rem)/.92 var(--serif); letter-spacing: -0.025em; }
+  /* The name in the other language, small, after the main one. */
+  .name-alt { margin-left: .4em; color: var(--muted); font: 400 clamp(1rem, .8rem + .9vw, 1.6rem)/1 var(--sans); letter-spacing: .08em; white-space: nowrap; }
+  html[lang^="zh"] .name-alt { letter-spacing: .02em; }
   .stamp { display: inline-block; width: .42em; height: .42em; margin-left: .16em; vertical-align: .34em; transform: rotate(7deg); }
   /* Name on the left, photo on the right. On small phones the photo sits above the name. */
   .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "title"; gap: 20px; }
   .hero-title { grid-area: title; min-width: 0; }
-  .portrait { grid-area: photo; position: relative; width: 84px; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--sunken); }
+  .portrait { grid-area: photo; position: relative; width: 84px; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--sunken); box-shadow: 11px 11px 0 -1px var(--paper), 11px 11px 0 0 color-mix(in srgb, var(--seal) 70%, transparent); }
   @media (min-width: 600px) {
     .hero-top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title photo"; align-items: end; gap: 32px; }
     .portrait { width: clamp(112px, 13vw, 176px); }
@@ -243,31 +246,65 @@
     .now { grid-area: now; align-self: start; }
     .latest { grid-area: latest; align-self: start; }
   }
-  /* Life photos: a strip of portrait cards that slides along one card at a time and can be swiped or scrolled. */
-  .hero-photos { position: relative; display: flex; flex-direction: column; min-width: 0; }
-  .reel { display: flex; gap: 12px; height: clamp(230px, 64vw, 340px); margin: 0; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; list-style: none; border-radius: 18px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
-  .reel::-webkit-scrollbar { display: none; }
-  .reel:focus-visible { outline-offset: 4px; }
-  @media (min-width: 960px) { .reel { height: clamp(300px, 27vw, 360px); } }
-  .reel.at-end { -webkit-mask: none; mask: none; }
-  /* Each photo is mounted like an album leaf (册页): a paper margin round an inset picture. */
-  .snap { position: relative; flex: none; height: 100%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule-strong); border-radius: 18px; background: var(--card); }
-  .snap::before { content: ""; position: absolute; inset: 5px; border-radius: 13px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--rule); }
-  .snap img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 13px; object-fit: cover; opacity: 0; transition: opacity .6s ease, scale .8s cubic-bezier(.2, .7, .2, 1); }
-  .snap.has-photo img, .no-js .snap img { opacity: 1; }
-  @media (hover: hover) { .snap:hover img { scale: 1.05; } }
-  /* Placeholder shown until a photo loads. */
-  .snap-blank { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; fill: none; stroke: var(--rule-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
-  .snap.has-photo .snap-blank { display: none; }
-  /* Previous / pause / next. */
-  .reel-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-  .reel-controls[hidden] { display: none; }
-  .reel-count { margin-right: auto; color: var(--muted); font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; }
-  .reel-controls .icon-btn { width: 32px; height: 32px; }
-  .reel-controls svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .reel-controls [data-reel-pause] svg { fill: currentColor; stroke: none; }
-  [data-reel-pause] .i-play, [data-reel-pause][aria-pressed="true"] .i-pause { display: none; }
-  [data-reel-pause][aria-pressed="true"] .i-play { display: block; }
+  /* Life photos: two rows drifting slowly in opposite directions. Hover or focus stops them; click opens the photo. */
+  .hero-photos { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 4px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .photo-row { overflow: hidden; }
+  .photo-track { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0 10px 0 0; list-style: none; animation: photo-drift var(--drift, 80s) linear infinite; }
+  .photo-row + .photo-row .photo-track { animation-direction: reverse; }
+  .hero-photos:hover .photo-track, .hero-photos:focus-within .photo-track, .hero-photos.is-paused .photo-track { animation-play-state: paused; }
+  @keyframes photo-drift { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .photo-track > [aria-hidden="true"] { display: none; } }
+  html:has(.lightbox[open]) { overflow: hidden; }
+  .photo-track li { flex: none; }
+  .photo-tile { display: block; height: clamp(130px, 15vw, 200px); padding: 0; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--sunken); cursor: zoom-in; }
+  .photo-tile img { display: block; width: auto; height: 100%; transition: transform .6s ease, filter .6s ease; }
+  .photo-tile:hover img, .photo-tile:focus-visible img { transform: scale(1.06); }
+  .hero-photos:hover .photo-tile:not(:hover) img { filter: saturate(.75) brightness(.96); }
+  /* Before photos load (or without JavaScript): three blank tiles. */
+  .photo-tile.is-blank { position: relative; width: clamp(100px, 11vw, 150px); cursor: default; }
+  .snap-blank { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; fill: none; stroke: var(--rule-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+  .photo-pause { position: absolute; right: 8%; bottom: 14px; z-index: 2; width: 30px; height: 30px; background: color-mix(in srgb, var(--card) 85%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .photo-pause svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+  .photo-pause .i-play, .photo-pause[aria-pressed="true"] .i-pause { display: none; }
+  .photo-pause[aria-pressed="true"] .i-play { display: block; }
+  /* Full-size view. */
+  .lightbox { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(18 17 15 / .92); color: #f4f1ea; }
+  .lightbox[open] { display: grid; place-items: center; animation: lightbox-in .25s ease; }
+  .lightbox::backdrop { background: transparent; }
+  @keyframes lightbox-in { from { opacity: 0; } }
+  .lightbox figure { display: grid; justify-items: center; gap: 14px; margin: 0; padding: 0 72px; }
+  .lightbox img { max-width: min(88vw, 1100px); max-height: 80vh; border-radius: 10px; box-shadow: 0 20px 60px rgb(0 0 0 / .45); }
+  .lightbox figcaption { max-width: 60ch; color: #d8d2c6; font-size: 14.5px; text-align: center; }
+  .lightbox-count { color: #a9a397; font: 500 12px/1 var(--mono); }
+  .lightbox button { position: absolute; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; background: rgb(255 255 255 / .1); color: #f4f1ea; cursor: pointer; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background .2s; }
+  .lightbox button:hover, .lightbox button:focus-visible { background: rgb(255 255 255 / .22); }
+  .lightbox button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lightbox-close { top: 20px; right: 20px; width: 42px; height: 42px; }
+  .lightbox-prev, .lightbox-next { top: 50%; width: 48px; height: 48px; transform: translateY(-50%); }
+  .lightbox-prev { left: 20px; }
+  .lightbox-next { right: 20px; }
+  @media (max-width: 640px) {
+    .lightbox figure { padding: 0 12px; }
+    .lightbox-prev, .lightbox-next { top: auto; bottom: 24px; transform: none; }
+    .lightbox-prev { left: calc(50% - 60px); }
+    .lightbox-next { right: calc(50% - 60px); }
+  }
+
+  /* Side table of contents on wide screens, with a line that fills as you read. */
+  .page-toc { position: fixed; top: 50%; right: max(16px, calc((100vw - var(--max)) / 2 - 10.5rem)); z-index: 20; display: none; width: 8.5rem; transform: translateY(-50%); }
+  @media (min-width: 1500px) { .js .page-toc { display: block; } }
+  .page-toc-title { margin: 0 0 10px; color: var(--accent); font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .page-toc-track { position: relative; }
+  .page-toc ol { position: relative; margin: 0; padding: 0 0 0 16px; list-style: none; }
+  .page-toc ol::before, .page-toc-progress { content: ""; position: absolute; top: 9px; left: 3px; width: 1px; }
+  .page-toc ol::before { bottom: 9px; background: var(--rule-strong); }
+  .page-toc-progress { height: 0; background: var(--accent); transition: height .3s ease; }
+  .page-toc a { position: relative; display: block; padding: 3px 0; color: var(--muted); font-size: 13px; line-height: 1.4; text-decoration: none; transition: color .2s; }
+  .page-toc a::before { content: ""; position: absolute; top: 9px; left: -16px; width: 7px; height: 7px; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--paper); transition: all .25s ease; }
+  .page-toc a:hover { color: var(--ink); }
+  .page-toc a.is-past::before { border-color: var(--accent); }
+  .page-toc a.is-active { color: var(--ink); font-weight: 600; }
+  .page-toc a.is-active::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
   /* Now card: what I'm up to, with New York time and my latest GitHub push filled in live. */
   .now { padding: 16px 18px 14px; border: 1px solid var(--rule); border-radius: 18px; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
@@ -466,7 +503,7 @@
   .can-reveal .cta li:nth-child(1) { animation-delay: .48s; }
   .can-reveal .cta li:nth-child(2) { animation-delay: .54s; }
   .can-reveal .cta li:nth-child(3) { animation-delay: .6s; }
-  .can-reveal .hero-photos { animation: drop-in 1s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  .can-reveal .hero-photos { animation: rise 1s cubic-bezier(.2, .7, .2, 1) .35s both; }
   .can-reveal .now { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .62s both; }
   .can-reveal .latest-k { animation-delay: .7s; }
   .can-reveal .latest li:nth-child(1) { animation-delay: .78s; }
@@ -499,11 +536,12 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .pulse, .ink i, .eq i { animation: none; }
+    .pulse, .ink i, .eq i, .photo-track { animation: none; }
+    .photo-row { overflow-x: auto; }
   }
   @media print {
     body { background: #fff; color: #000; }
-    body::before, .ink, .hills, .site-header, .skip, .needs-js, .copy, .pulse { display: none !important; }
+    body::before, .ink, .hills, .page-toc, .lightbox, .site-header, .skip, .needs-js, .copy, .pulse { display: none !important; }
     .reveal, .reveal * { opacity: 1 !important; filter: none !important; transform: none !important; translate: none !important; scale: none !important; clip-path: none !important; }
     /* Keep each section title on the same page as what follows it. */
     .section-inner { display: block; }
@@ -552,7 +590,7 @@
     <div class="hero-top">
       <div class="hero-title">
         <p class="eyebrow"><span class="en">M.S. Computer Science&nbsp;· New York University</span><span class="zh" lang="zh-CN">纽约大学&nbsp;· 计算机科学硕士</span></p>
-        <h1 class="name" id="name"><span class="en">Zhiwei Tang</span><span class="zh" lang="zh-CN">汤智伟</span><svg class="stamp" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <h1 class="name" id="name"><span class="en">Zhiwei Tang<span class="name-alt" lang="zh-CN">汤智伟</span></span><span class="zh" lang="zh-CN">汤智伟<span class="name-alt" lang="en">Zhiwei Tang</span></span><svg class="stamp" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
             <filter id="stamp-ink" x="0" y="0" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="noise"/>
               <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="wear"/>
@@ -576,19 +614,11 @@
           <li><a class="btn" href="Zhiwei_Tang_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span class="en">Résumé (PDF)</span><span class="zh" lang="zh-CN">简历（PDF）</span></a></li>
         </ul>
       </div>
-      <!-- Life photos: list them in #photo-list just below (put the files in the photos folder). The strip slides along by itself and can be swiped. -->
-      <section class="hero-photos" aria-roledescription="carousel" aria-label="Life photos" data-zh-label="生活照片" data-photos>
-        <ul class="reel" tabindex="0" aria-label="Life photos" data-zh-label="生活照片" data-reel>
-          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
-          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
-          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
-        </ul>
-        <div class="reel-controls needs-js" hidden>
-          <span class="reel-count" aria-hidden="true" data-reel-count></span>
-          <button class="icon-btn" type="button" data-reel-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-          <button class="icon-btn" type="button" data-reel-pause aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg></button>
-          <button class="icon-btn" type="button" data-reel-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-        </div>
+      <!-- Life photos: list them in #photo-list just below (put the files in the photos folder). Two rows drift slowly; click a photo to open it. -->
+      <section class="hero-photos" aria-label="Life photos" data-zh-label="生活照片" data-photos>
+        <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
+        <div class="photo-row"><ul class="photo-track"><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li><li><span class="photo-tile is-blank"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></span></li></ul></div>
+        <button class="icon-btn photo-pause needs-js" type="button" data-photo-pause aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg></button>
       </section>
       <!-- One entry per photo: "src" is the file, "en" and "zh" describe it (read out by screen readers). Optional "pos" (e.g. "50% 20%") moves the crop. -->
       <script type="application/json" id="photo-list">
@@ -835,6 +865,24 @@
     </div>
   </div>
 </footer>
+<nav class="page-toc" aria-label="On this page" data-zh-label="本页目录">
+  <p class="page-toc-title"><span class="en">On this page</span><span class="zh" lang="zh-CN">目录</span></p>
+  <div class="page-toc-track"><span class="page-toc-progress" aria-hidden="true"></span>
+  <ol>
+    <li><a href="#work"><span class="en">Work</span><span class="zh" lang="zh-CN">作品</span></a></li>
+    <li><a href="#experience"><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></a></li>
+    <li><a href="#education"><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></a></li>
+    <li><a href="#publications"><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></a></li>
+    <li><a href="#off-hours"><span class="en">Off hours</span><span class="zh" lang="zh-CN">闲暇</span></a></li>
+    <li><a href="#contact"><span class="en">Contact</span><span class="zh" lang="zh-CN">联系</span></a></li>
+  </ol></div>
+</nav>
+<dialog class="lightbox" aria-label="Photo" data-zh-label="照片" data-lightbox>
+  <figure><img alt=""><figcaption></figcaption><span class="lightbox-count" aria-hidden="true"></span></figure>
+  <button class="lightbox-prev" type="button" data-lb-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+  <button class="lightbox-next" type="button" data-lb-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  <button class="lightbox-close" type="button" data-lb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
 <script>
@@ -991,10 +1039,8 @@
 </script>
 
 <script>
-  // Life photos: one card per photo in a sideways strip that moves on by one card every few seconds,
-  // wrapping back to the start. Swipe, scroll, arrow buttons and keyboard all work.
-  // It stops while hovered or focused, while the tab is hidden, after the visitor moves it themselves,
-  // when paused, and by default for reduced motion.
+  // Life photos: two rows that drift slowly in opposite directions (each row holds its photos twice so the loop is seamless).
+  // Clicking a photo opens it full size; arrow keys or buttons step through all of them.
   (() => {
     const box = document.querySelector('[data-photos]');
     const listEl = document.getElementById('photo-list');
@@ -1003,81 +1049,122 @@
     try { photos = JSON.parse(listEl.textContent).filter((p) => p && p.src); } catch (e) { return; }
     if (!photos.length) return;
     const I = window.i18n;
-    const reel = box.querySelector('[data-reel]');
     for (let i = photos.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [photos[i], photos[j]] = [photos[j], photos[i]];
     }
     const alt = (p) => I.t(p.en || '', p.zh || p.en || '');
-    const blank = reel.querySelector('.snap-blank');
-    const slides = photos.map((photo, i) => {
-      const li = document.createElement('li');
-      li.className = 'snap';
-      if (blank) li.appendChild(blank.cloneNode(true));
-      const img = document.createElement('img');
-      img.decoding = 'async';
-      if (i > 2) img.loading = 'lazy';
-      img.alt = alt(photo);
-      img.style.objectPosition = photo.pos || '50% 35%';
-      img.addEventListener('load', () => li.classList.add('has-photo'));
-      img.src = photo.src;
-      li.appendChild(img);
-      return { li, img, photo };
+    const imgs = [];
+
+    // ---- the two rows
+    const half = Math.ceil(photos.length / 2);
+    const orders = [photos.map((_, i) => i), photos.map((_, i) => (i + half) % photos.length)];
+    box.querySelectorAll('.photo-track').forEach((track, r) => {
+      let order = orders[r];
+      while (order.length < 8) order = order.concat(orders[r]);
+      const make = (i, copy) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'photo-tile';
+        const img = document.createElement('img');
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        img.src = photos[i].src;
+        img.alt = alt(photos[i]);
+        imgs.push({ img, i });
+        btn.appendChild(img);
+        btn.addEventListener('click', () => open(i));
+        if (copy) { li.setAttribute('aria-hidden', 'true'); btn.tabIndex = -1; }
+        li.appendChild(btn);
+        return li;
+      };
+      track.replaceChildren(...order.map((i) => make(i, false)), ...order.map((i) => make(i, true)));
+      track.style.setProperty('--drift', `${order.length * 9}s`);
     });
-    reel.replaceChildren(...slides.map((s) => s.li));
 
-    const controls = box.querySelector('.reel-controls');
-    const prev = box.querySelector('[data-reel-prev]');
-    const next = box.querySelector('[data-reel-next]');
-    const pauseBtn = box.querySelector('[data-reel-pause]');
-    const count = box.querySelector('[data-reel-count]');
-    const step = () => {
-      const first = slides[0].li;
-      return first.getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap || 12);
-    };
-    const atEnd = () => reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 4;
-    const index = () => Math.round(reel.scrollLeft / step());
-    const sync = () => {
-      reel.classList.toggle('at-end', atEnd());
-      if (count) count.textContent = `${Math.min(index() + 1, slides.length)} / ${slides.length}`;
-    };
-    const go = (dir) => {
-      if (dir > 0 && atEnd()) reel.scrollTo({ left: 0 });
-      else if (dir < 0 && reel.scrollLeft <= 4) reel.scrollTo({ left: reel.scrollWidth });
-      else reel.scrollBy({ left: dir * step() });
-    };
-
-    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let held = false;
-    let restUntil = 0;
-    const label = () => {
+    const pauseBtn = box.querySelector('[data-photo-pause]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pauseLabel = () => {
+      const paused = box.classList.contains('is-paused');
       pauseBtn.setAttribute('aria-pressed', String(paused));
       pauseBtn.setAttribute('aria-label', paused ? I.t('Play photos', '播放照片') : I.t('Pause photos', '暂停照片'));
+    };
+    if (pauseBtn && !reduce) {
+      pauseBtn.hidden = false;
+      pauseLabel();
+      pauseBtn.addEventListener('click', () => { box.classList.toggle('is-paused'); pauseLabel(); });
+    }
+
+    // ---- full-size view
+    const dlg = document.querySelector('[data-lightbox]');
+    const big = dlg.querySelector('img');
+    const cap = dlg.querySelector('figcaption');
+    const count = dlg.querySelector('.lightbox-count');
+    const prev = dlg.querySelector('[data-lb-prev]');
+    const next = dlg.querySelector('[data-lb-next]');
+    const close = dlg.querySelector('[data-lb-close]');
+    let cur = 0;
+    const show = (i) => {
+      cur = (i + photos.length) % photos.length;
+      const p = photos[cur];
+      big.src = p.src;
+      big.alt = alt(p);
+      cap.textContent = alt(p);
+      count.textContent = `${cur + 1} / ${photos.length}`;
+    };
+    const labels = () => {
       prev.setAttribute('aria-label', I.t('Previous photo', '上一张'));
       next.setAttribute('aria-label', I.t('Next photo', '下一张'));
+      close.setAttribute('aria-label', I.t('Close', '关闭'));
     };
-    const rest = () => { restUntil = Date.now() + 8000; };
-    controls.hidden = slides.length < 2;
-    label();
-    sync();
-    reel.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    addEventListener('resize', sync);
-    prev.addEventListener('click', () => { rest(); go(-1); });
-    next.addEventListener('click', () => { rest(); go(1); });
-    pauseBtn.addEventListener('click', () => { paused = !paused; label(); });
-    reel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rest(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    const open = (i) => {
+      show(i);
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else window.open(photos[i].src, '_blank');
+    };
+    labels();
+    prev.hidden = next.hidden = photos.length < 2;
+    prev.addEventListener('click', () => show(cur - 1));
+    next.addEventListener('click', () => show(cur + 1));
+    close.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
     });
-    ['pointerdown', 'wheel', 'touchstart'].forEach((t) => reel.addEventListener(t, rest, { passive: true }));
-    box.addEventListener('pointerenter', () => { held = true; });
-    box.addEventListener('pointerleave', () => { held = false; });
-    box.addEventListener('focusin', () => { held = true; });
-    box.addEventListener('focusout', () => { held = false; });
-    document.addEventListener('langchange', () => { label(); slides.forEach(({ img, photo }) => { img.alt = alt(photo); }); });
-    setInterval(() => {
-      if (paused || held || document.hidden || Date.now() < restUntil || reel.scrollWidth <= reel.clientWidth) return;
-      go(1);
-    }, 3500);
+    document.addEventListener('langchange', () => {
+      imgs.forEach(({ img, i }) => { img.alt = alt(photos[i]); });
+      labels();
+      if (pauseBtn && !pauseBtn.hidden) pauseLabel();
+      if (dlg.open) show(cur);
+    });
+  })();
+
+  // Side table of contents: highlight the section being read and fill the line up to it.
+  (() => {
+    const toc = document.querySelector('.page-toc');
+    if (!toc) return;
+    const links = [...toc.querySelectorAll('a[href^="#"]')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+    const bar = toc.querySelector('.page-toc-progress');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      let active = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= innerHeight * 0.35) active = i; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) active = links.length - 1;
+      links.forEach((a, i) => {
+        a.classList.toggle('is-active', i === active);
+        a.classList.toggle('is-past', i < active);
+        if (i === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      bar.style.height = active < 0 ? '0px' : `${links[active].parentElement.offsetTop}px`;
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
   })();
 </script>
 <script>
