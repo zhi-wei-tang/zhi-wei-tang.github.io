@@ -401,6 +401,11 @@
   .project + .project { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--rule); }
   .project-head { margin-bottom: 22px; }
   .meta { margin: 0 0 12px; color: var(--muted); font: 500 12.5px/1.5 var(--mono); }
+  /* What the project is about, and when: a quick read before the details. */
+  .topic { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); color: var(--accent); font: 500 12px/1.5 var(--mono); letter-spacing: .04em; }
+  .topic .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .head-links { margin-top: 18px; gap: 8px; }
+  .head-links .pill-link { height: 32px; padding: 0 13px; font-size: 13px; }
   .project h3 { margin: 0; font: 400 clamp(2.4rem, 1.9rem + 1.8vw, 3.4rem)/1 var(--serif); letter-spacing: -0.018em; }
   .sub { margin: 10px 0 0; color: var(--ink-2); font-size: 1.12rem; }
   .prose p { max-width: 64ch; margin: 0 0 16px; color: var(--ink-2); }
@@ -464,6 +469,9 @@
   .pub-title a:hover { color: var(--accent); }
   .pub-authors { margin: 14px 0 0; color: var(--ink-2); }
   .pub-authors strong { color: var(--ink); font-weight: 600; }
+  .abstract { margin-top: 16px; padding: 18px 22px; border: 1px solid var(--rule); border-radius: 14px; background: var(--sunken); }
+  .abstract p { max-width: 70ch; margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+  .pub-authors .linkish { margin-left: .2em; color: var(--muted); font-size: .92em; }
   .bib { margin-top: 16px; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--sunken); }
   .bib-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--rule); color: var(--muted); font: 500 12px/1.4 var(--mono); }
   .bib pre { margin: 0; padding: 16px 20px 18px; overflow-x: auto; color: var(--ink-2); font: 13px/1.65 var(--mono); }
@@ -666,9 +674,14 @@
       <div>
         <article class="project reveal" id="icbcbench" aria-labelledby="icbcbench-title">
           <header class="project-head">
-            <p class="meta"><span class="en">Research Intern · ICBC Big Data &amp; AI Lab · 2025–26</span><span class="zh" lang="zh-CN">研究实习生 · 工商银行大数据与人工智能实验室 · 2025–26</span></p>
+            <p class="topic"><span><span class="en">Deep research agents · Benchmark · Finance</span><span class="zh" lang="zh-CN">深度研究智能体 · 评测基准 · 金融</span></span><span class="year">2025–26</span></p>
+            <p class="meta"><span class="en">Research Intern · ICBC Big Data &amp; AI Lab</span><span class="zh" lang="zh-CN">研究实习生 · 工商银行大数据与人工智能实验室</span></p>
             <h3 id="icbcbench-title">ICBCBench</h3>
             <p class="sub"><span class="en">A benchmark for deep research agents in finance</span><span class="zh" lang="zh-CN">面向金融领域深度研究智能体的评测基准</span></p>
+            <ul class="actions head-links">
+              <li><a class="pill-link" href="https://arxiv.org/abs/2606.17458"><span class="en">Paper on arXiv</span><span class="zh" lang="zh-CN">arXiv 论文</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a class="pill-link" href="https://github.com/DeepFin-Intelligence/ICBCBench"><span class="en">Evaluation code</span><span class="zh" lang="zh-CN">评测代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+            </ul>
           </header>
           <div class="prose">
             <p><span class="en">A financial report can reach a correct conclusion from weak sources, so ICBCBench scores deep research on two tracks (Fig. 1). It was developed with experts from financial and academic organizations, and part of it is held out for hidden evaluation.</span><span class="zh" lang="zh-CN">一份金融报告即使依据薄弱的来源，也可能得出正确的结论，所以 ICBCBench 从两条赛道评估深度研究（图 1）。基准由金融和学术机构的专家共同构建，其中一部分题目不公开，留作隐藏评测。</span></p>
@@ -691,17 +704,17 @@
             <span class="role-k"><span class="en">My role</span><span class="zh" lang="zh-CN">我的角色</span></span>
             <p><span class="en">I’m the second author and one of three core authors. I implemented the evaluation toolkit for both tracks, integrated Deep Research clients for OpenAI, Gemini, Qwen and Tavily, ran evaluations of research agents and models, and maintain the open-source code and documentation.</span><span class="zh" lang="zh-CN">我是论文第二作者，也是三位核心作者之一。我实现了两条赛道的评测工具包，接入了 OpenAI、Gemini、Qwen 和 Tavily 的深度研究客户端，评测了多个研究智能体和模型，并维护开源代码和文档。</span></p>
           </div>
-          <ul class="actions">
-            <li><a class="pill-link" href="https://arxiv.org/abs/2606.17458"><span class="en">Paper on arXiv</span><span class="zh" lang="zh-CN">arXiv 论文</span> <span class="arr" aria-hidden="true">↗</span></a></li>
-            <li><a class="pill-link" href="https://github.com/DeepFin-Intelligence/ICBCBench"><span class="en">Evaluation code</span><span class="zh" lang="zh-CN">评测代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
-          </ul>
         </article>
 
         <article class="project reveal" id="iterscholar" aria-labelledby="iterscholar-title">
           <header class="project-head">
-            <p class="meta"><span class="en">Personal project · Jan–Apr 2026</span><span class="zh" lang="zh-CN">个人项目 · 2026 年 1–4 月</span></p>
+            <p class="topic"><span><span class="en">Deep research agents · Fine-tuning · Dataset</span><span class="zh" lang="zh-CN">深度研究智能体 · 微调 · 数据集</span></span><span class="year"><span class="en">Jan–Apr 2026</span><span class="zh" lang="zh-CN">2026.01–04</span></span></p>
+            <p class="meta"><span class="en">Personal project</span><span class="zh" lang="zh-CN">个人项目</span></p>
             <h3 id="iterscholar-title">IterScholar</h3>
             <p class="sub"><span class="en">A deep research agent for computer science literature</span><span class="zh" lang="zh-CN">面向计算机科学文献的深度研究智能体</span></p>
+            <ul class="actions head-links">
+              <li><a class="pill-link" href="https://github.com/zhi-wei-tang/CS-DeepResearch"><span class="en">Code on GitHub</span><span class="zh" lang="zh-CN">GitHub 代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+            </ul>
           </header>
           <div class="prose">
             <p><span class="en">Research agents usually append every search result to one growing context, which fills up and collects noise on long searches. IterScholar uses the Think–Report–Action loop from Alibaba Tongyi Lab’s IterResearch: each round, it rewrites a compact report and keeps only that report, the question, and its latest action and result. Its context stays the same size however long the search runs (Fig. 2).</span><span class="zh" lang="zh-CN">研究智能体通常把每次搜索的结果都追加到同一段不断变长的上下文里，搜索一长，上下文就会被填满，还会积累噪声。IterScholar 采用阿里巴巴通义实验室 IterResearch 提出的 Think–Report–Action 循环：每一轮都重写一份精简的报告，只保留这份报告、问题，以及最近一次的动作和结果。无论搜索多长，上下文的大小都保持不变（图 2）。</span></p>
@@ -750,9 +763,6 @@
             <li><strong>34.0%</strong><span class="cap"><span class="en">accuracy on CS-DeepSearchQA (17/50), second of nine models and agents tested</span><span class="zh" lang="zh-CN">CS-DeepSearchQA 准确率（17/50），在测试的九个模型和智能体中排第二</span></span></li>
             <li><strong>19.4<span class="to" aria-hidden="true">→</span><span class="sr-only"><span class="en"> to </span><span class="zh" lang="zh-CN"> 降至 </span></span>15.2</strong><span class="cap"><span class="en">average steps on solved questions, base model vs. fine-tuned</span><span class="zh" lang="zh-CN">答对题目的平均步数：基础模型 vs. 微调后</span></span></li>
             <li><strong>92.0<span class="to" aria-hidden="true">→</span><span class="sr-only"><span class="en"> to </span><span class="zh" lang="zh-CN"> 降至 </span></span>49.7</strong><span class="cap"><span class="en">average steps on failed questions, base model vs. fine-tuned</span><span class="zh" lang="zh-CN">答错题目的平均步数：基础模型 vs. 微调后</span></span></li>
-          </ul>
-          <ul class="actions">
-            <li><a class="pill-link" href="https://github.com/zhi-wei-tang/CS-DeepResearch"><span class="en">Code on GitHub</span><span class="zh" lang="zh-CN">GitHub 代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
           </ul>
         </article>
       </div>
@@ -811,12 +821,16 @@
       <article class="pub reveal">
         <p class="pub-venue"><span class="en">arXiv preprint · 2026</span><span class="zh" lang="zh-CN">arXiv 预印本 · 2026</span></p>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2606.17458">ICBCBench: An Industry Consortium Benchmark for Financial Deep Research</a></h3>
-        <p class="pub-authors">Weiya Li, <strong>Zhiwei Tang</strong>, Yizhou He, et al.</p>
+        <p class="pub-authors">Weiya Li, <strong>Zhiwei Tang</strong>, Yizhou He<span data-more-authors>, Chenghao Wang, Liang Feng, Xiao Sun, Dongrui Liu, Zichen Wen, Hu Wei, Jinghang Wang, Yi Luo, Li Guo, Linfeng Zhang</span> <button class="linkish needs-js" type="button" data-authors-toggle aria-expanded="false" hidden></button></p>
         <ul class="actions">
           <li><a class="pill-link" href="https://arxiv.org/abs/2606.17458">arXiv:2606.17458 <span class="arr" aria-hidden="true">↗</span></a></li>
           <li><a class="pill-link" href="https://github.com/DeepFin-Intelligence/ICBCBench"><span class="en">Code</span><span class="zh" lang="zh-CN">代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
-          <li class="needs-js"><button class="pill-link" type="button" aria-expanded="false" aria-controls="bib" data-bib-toggle>BibTeX <span class="arr" aria-hidden="true">↓</span></button></li>
+          <li class="needs-js"><button class="pill-link" type="button" aria-expanded="false" aria-controls="abstract" data-panel-toggle><span class="en">Abstract</span><span class="zh" lang="zh-CN">摘要</span> <span class="arr" aria-hidden="true">↓</span></button></li>
+          <li class="needs-js"><button class="pill-link" type="button" aria-expanded="false" aria-controls="bib" data-panel-toggle>BibTeX <span class="arr" aria-hidden="true">↓</span></button></li>
         </ul>
+        <div class="abstract" id="abstract" hidden>
+          <p lang="en">With the rapid advancement of Deep Research Agents in knowledge-intensive domains such as finance, establishing reliable and domain-aligned evaluation standards remains a critical challenge. Existing benchmarks focus on either closed-ended question answering or open-ended report evaluation, failing to jointly capture retrieval-reasoning accuracy and end-to-end research quality required in real-world workflows. We introduce ICBCBench, a consortium-driven benchmark for financial deep research, developed in collaboration with domain experts from a broad range of financial institutions and academia, involving over 50 experts across more than 40 organizations. It adopts a dual-track paradigm integrating objective tasks with verifiable answers and subjective long-form report evaluation, enabling complementary assessment of retrieval-reasoning accuracy and end-to-end report quality in terms of expert alignment, citation consistency, and source quality. Experiments on state-of-the-art DRAs and large language models reveal substantial gaps in complex reasoning, factual grounding, and report quality, highlighting the challenges of achieving industry-level performance.</p>
+        </div>
         <div class="bib" id="bib" hidden>
           <div class="bib-bar">
             <span>BibTeX</span>
@@ -1357,14 +1371,37 @@
       });
     });
 
-    // BibTeX panel.
-    const bibToggle = document.querySelector('[data-bib-toggle]');
-    const bib = document.getElementById('bib');
-    if (bibToggle && bib) bibToggle.addEventListener('click', () => {
-      const open = bibToggle.getAttribute('aria-expanded') === 'true';
-      bibToggle.setAttribute('aria-expanded', String(!open));
-      bib.hidden = open;
-    });
+    // Abstract and BibTeX panels under the paper: one open at a time.
+    const toggles = [...document.querySelectorAll('[data-panel-toggle]')];
+    toggles.forEach((t) => t.addEventListener('click', () => {
+      const open = t.getAttribute('aria-expanded') === 'true';
+      toggles.forEach((o) => {
+        const show = o === t && !open;
+        o.setAttribute('aria-expanded', String(show));
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !show;
+      });
+    }));
+
+    // Author list: the first three, then "+10 more" to show everyone.
+    const more = document.querySelector('[data-more-authors]');
+    const moreBtn = document.querySelector('[data-authors-toggle]');
+    if (more && moreBtn) {
+      const n = more.textContent.split(',').filter((x) => x.trim()).length;
+      const label = () => {
+        const open = moreBtn.getAttribute('aria-expanded') === 'true';
+        moreBtn.textContent = open ? window.i18n.t('show fewer', '收起') : window.i18n.t(`+${n} more`, `等另外 ${n} 位作者`);
+      };
+      more.hidden = true;
+      moreBtn.hidden = false;
+      label();
+      moreBtn.addEventListener('click', () => {
+        const open = moreBtn.getAttribute('aria-expanded') === 'true';
+        moreBtn.setAttribute('aria-expanded', String(!open));
+        more.hidden = open;
+        label();
+      });
+      document.addEventListener('langchange', label);
+    }
   })();
 </script>
 <script>
