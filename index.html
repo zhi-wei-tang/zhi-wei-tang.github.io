@@ -97,6 +97,7 @@
     --wash-warm: rgb(232 196 150 / .35);
     --wash-cool: rgb(62 100 113 / .12);
     --ridge: var(--ink);
+    --glow-a: .3; --night-a: .09; --moon-a: .16; --star-a: .3;
     --grain-invert: 0;
     --max: 1200px;
     --gutter: clamp(16px, 4vw, 40px);
@@ -114,7 +115,7 @@
       --rule: #292724; --rule-strong: #3b3833;
       --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
       --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
-      --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0;
+      --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0; --glow-a: .16; --night-a: .05; --moon-a: .42; --star-a: .7;
     }
   }
   :root[data-theme="dark"] {
@@ -124,7 +125,7 @@
     --rule: #292724; --rule-strong: #3b3833;
     --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
     --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
-    --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0;
+    --grain: .04; --grain-invert: 1; --wash-warm: rgb(207 69 41 / .10); --wash-cool: rgb(141 180 192 / .10); --ridge: #b9b2a5; --qing: #8db4c0; --glow-a: .16; --night-a: .05; --moon-a: .42; --star-a: .7;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -137,8 +138,27 @@
   /* Ink landscape behind the first screen: far ridges and a pale sun, drawn by script, fading into the paper below. */
   .scape { position: absolute; inset: 0 0 auto; z-index: -2; height: max(820px, 115vh); overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
   .scape svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; will-change: transform; }
-  .scape .sun { fill: var(--seal); opacity: .16; }
   .scape .ridge { fill: var(--ridge); }
+  /* The sky follows New York: the sun or moon moves along its arc, dawn and dusk glow warm, night turns the paper a little cooler. */
+  .scape .sky { position: absolute; inset: 0; background: radial-gradient(38vmax 24vmax at var(--gx, 80%) var(--gy, 40%), rgb(232 140 80 / calc(var(--glow-a) * var(--glow-k, 0))), transparent 70%), linear-gradient(rgb(62 100 113 / calc(var(--night-a) * var(--night-k, 0))), transparent 65%); }
+  .scape .sun { fill: var(--seal); opacity: calc(var(--sun-a, .16) * var(--sun-k, 1)); transition: opacity 3s; }
+  .scape .moon { fill: var(--ink-2); opacity: calc(var(--moon-a) * var(--moon-k, 0)); }
+  .scape .stars { fill: var(--ink-2); opacity: calc(var(--star-a) * var(--moon-k, 0)); }
+  .scape .stars circle { animation: twinkle var(--t, 4s) ease-in-out infinite alternate; }
+  @keyframes twinkle { to { opacity: .25; } }
+  /* Mist: paper-coloured bands that drift slowly between the ridges; thicker when New York is cloudy, foggy, raining or snowing. */
+  .scape svg.mist { opacity: min(1, var(--mist, .7)); transition: opacity 4s; }
+  .scape .mist-band { animation: mist-drift var(--dur, 120s) ease-in-out infinite alternate; }
+  @keyframes mist-drift { to { transform: translateX(var(--dx, -240px)); } }
+  .scape canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Now and then a few ink birds cross the sky. */
+  .scape .bird { position: absolute; top: 0; left: 0; width: 22px; height: 10px; overflow: visible; fill: none; stroke: var(--ridge); stroke-width: 1.5; stroke-linecap: round; opacity: .45; }
+  .scape .bird path { transform-origin: 50% 70%; animation: flap .55s ease-in-out infinite alternate; }
+  @keyframes flap { to { transform: scaleY(.35); } }
+  /* On load the landscape bleeds into the paper, far ridges first. */
+  .scape.is-bleeding > svg { animation: bleed 2.4s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+  @keyframes bleed { from { opacity: 0; filter: blur(14px); } }
+  .scape.is-off *, .scape.is-off { animation-play-state: paused !important; }
   h1, h2, h3 { font-weight: 400; text-wrap: balance; }
   p { text-wrap: pretty; }
   .nw { white-space: nowrap; }
@@ -534,7 +554,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .pulse, .eq i, .photo-track { animation: none; }
+    .pulse, .eq i, .photo-track, .scape * { animation: none !important; }
     .photo-row { overflow-x: auto; }
   }
   @media print {
@@ -950,6 +970,8 @@
         .then((d) => {
           lastWeather = { code: d.current.weather_code, now: d.current.temperature_2m, hi: d.daily.temperature_2m_max[0], lo: d.daily.temperature_2m_min[0] };
           renderWeather();
+          window.nyWeather = lastWeather.code;
+          document.dispatchEvent(new CustomEvent('ny-weather', { detail: lastWeather.code }));
         })
         .catch(() => {});
     };
@@ -1513,6 +1535,9 @@
 
     const scape = document.querySelector('.scape');
     if (!scape) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lite = matchMedia('(max-width: 759px), (pointer: coarse)').matches;
+    const q = new URLSearchParams(location.search);
     const NS = 'http://www.w3.org/2000/svg';
     // A ridge line by midpoint displacement, closed down to the bottom of a 1600×1000 box.
     const ridge = (seed, base, amp, rough) => {
@@ -1532,21 +1557,49 @@
       pts.forEach((p, i) => { d += ` L${(p * 1600).toFixed(1)} ${vals[i].toFixed(1)}`; });
       return d + ' L1600 1000 Z';
     };
-    const layer = (speed, inner) => {
+    const layer = (speed, inner, cls) => {
       const svg = document.createElementNS(NS, 'svg');
+      if (cls) svg.setAttribute('class', cls);
       svg.setAttribute('viewBox', '0 0 1600 1000');
       svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
       svg.dataset.speed = speed;
       svg.innerHTML = inner;
       scape.appendChild(svg);
+      return svg;
     };
-    layer(.02, '<circle class="sun" cx="1220" cy="330" r="70"/>');
-    [
+    // Layers, back to front: sky glow, sun / moon / stars, a high cloud, then ridge and mist in turn, birds, rain or snow.
+    const sky = document.createElement('div');
+    sky.className = 'sky';
+    scape.appendChild(sky);
+    const r0 = rand(5);
+    let stars = '';
+    for (let i = 0; i < 18; i++) stars += `<circle cx="${(r0() * 1600).toFixed(0)}" cy="${(60 + r0() * 300).toFixed(0)}" r="${(.9 + r0() * 1.3).toFixed(1)}" style="--t:${(2.5 + r0() * 4).toFixed(1)}s; animation-delay:-${(r0() * 6).toFixed(1)}s"/>`;
+    const heaven = layer(.02, `
+      <defs>
+        <radialGradient id="mist-grad"><stop offset="0" style="stop-color: var(--paper)"/><stop offset=".55" style="stop-color: var(--paper); stop-opacity: .65"/><stop offset="1" style="stop-color: var(--paper); stop-opacity: 0"/></radialGradient>
+        <mask id="moon-cut"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><circle cx="17" cy="-10" r="40" fill="#000"/></mask>
+      </defs>
+      <g class="stars">${stars}</g>
+      <circle class="sun" r="70"/>
+      <circle class="moon" r="42" mask="url(#moon-cut)"/>`);
+    const sun = heaven.querySelector('.sun');
+    const moon = heaven.querySelector('.moon');
+    // A band of drifting mist: soft paper-coloured ellipses spread wider than the view so the drift never shows an edge.
+    const mist = (seed, y, spread, n, op, dur, dx) => {
+      const r = rand(seed);
+      let e = '';
+      for (let k = 0; k < n; k++) e += `<ellipse cx="${(-500 + (2600 / n) * k + r() * 140).toFixed(0)}" cy="${(y + (r() - .5) * spread).toFixed(0)}" rx="${(170 + r() * 220).toFixed(0)}" ry="${(14 + r() * 28).toFixed(0)}"/>`;
+      return `<g class="mist-band" fill="url(#mist-grad)" opacity="${op}" style="--dur:${dur}s; --dx:${dx}px; animation-delay:-${(seed % 7) * 9}s">${e}</g>`;
+    };
+    layer(.03, mist(3, 300, 70, 9, .9, 170, -300), 'mist');
+    const ridges = [
       { seed: 7, base: 520, amp: 260, rough: .55, op: .07, speed: .05 },
       { seed: 19, base: 620, amp: 220, rough: .52, op: .1, speed: .12 },
       { seed: 31, base: 720, amp: 180, rough: .5, op: .14, speed: .2 },
       { seed: 53, base: 840, amp: 140, rough: .48, op: .2, speed: .3 },
-    ].forEach((l, i) => layer(l.speed, `
+    ];
+    ridges.forEach((l, i) => {
+      layer(l.speed, `
       <defs>
         <linearGradient id="scape-fade${i}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#fff"/>
@@ -1556,19 +1609,199 @@
         <mask id="scape-mask${i}"><rect width="1600" height="1000" fill="url(#scape-fade${i})" transform="translate(0 ${l.base - 260})"/></mask>
         <filter id="scape-soft${i}"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="${l.seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${18 - i * 3}"/><feGaussianBlur stdDeviation="${2.5 - i * .5}"/></filter>
       </defs>
-      <path class="ridge" d="${ridge(l.seed, l.base, l.amp, l.rough)}" opacity="${l.op}" mask="url(#scape-mask${i})" filter="url(#scape-soft${i})"/>`));
+      <path class="ridge" d="${ridge(l.seed, l.base, l.amp, l.rough)}" opacity="${l.op}" mask="url(#scape-mask${i})" filter="url(#scape-soft${i})"/>`).style.setProperty('--d', `${.15 + i * .3}s`);
+      if (i < 3) layer(l.speed, mist(11 + i * 6, l.base + 70, 50, 10 - i, .95, 110 + i * 25, i % 2 ? 220 : -220), 'mist').style.setProperty('--d', `${.3 + i * .3}s`);
+    });
+    if (!reduce) {
+      scape.classList.add('is-bleeding');
+      setTimeout(() => scape.classList.remove('is-bleeding'), 3600);
+    }
 
-    // Parallax: nearer ridges sink faster as the page scrolls; stops once the landscape is out of view.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // ---- New York's sky right now. ?ny-hour=18.5 and ?ny-weather=63 preview other times and weather.
+    const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+    const nyClock = () => {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZoneName: 'short' })
+        .formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const doy = (Date.UTC(+parts.year, +parts.month - 1, +parts.day) - Date.UTC(+parts.year, 0, 0)) / 864e5;
+      const forced = parseFloat(q.get('ny-hour'));
+      return { hour: Number.isFinite(forced) ? forced % 24 : +parts.hour + parts.minute / 60, doy, dst: /DT/.test(parts.timeZoneName || '') };
+    };
+    // Sunrise and sunset for New York (latitude 40.7°N, 4 minutes east of its time-zone meridian), good to a quarter of an hour.
+    const sunTimes = (doy, dst) => {
+      const rad = Math.PI / 180, lat = 40.71 * rad;
+      const dec = -23.44 * rad * Math.cos((2 * Math.PI / 365) * (doy + 10));
+      const cosH = (Math.sin(-.833 * rad) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+      const half = Math.acos(clamp(cosH, -1, 1)) / rad / 15;
+      const noon = 12 - 4 / 60 + (dst ? 1 : 0);
+      return [noon - half, noon + half];
+    };
+    let weather = { mist: .7, sun: 1, rain: 0, snow: 0 };
+    const fromCode = (c) => {
+      const pick = (list) => list.indexOf(c) >= 0;
+      if (pick([45, 48])) return { mist: 1.5, sun: .25, rain: 0, snow: 0 };
+      if (pick([51, 53, 55, 56, 57])) return { mist: 1.1, sun: .4, rain: .35, snow: 0 };
+      if (pick([61, 66, 80])) return { mist: 1.1, sun: .35, rain: .55, snow: 0 };
+      if (pick([63, 81])) return { mist: 1.2, sun: .3, rain: .75, snow: 0 };
+      if (pick([65, 67, 82, 95, 96, 99])) return { mist: 1.3, sun: .25, rain: 1, snow: 0 };
+      if (pick([71, 85])) return { mist: 1.1, sun: .4, rain: 0, snow: .4 };
+      if (pick([73, 77])) return { mist: 1.2, sun: .35, rain: 0, snow: .65 };
+      if (pick([75, 86])) return { mist: 1.3, sun: .3, rain: 0, snow: 1 };
+      if (c === 3) return { mist: 1.15, sun: .4, rain: 0, snow: 0 };
+      if (c === 2) return { mist: .85, sun: .8, rain: 0, snow: 0 };
+      return { mist: .7, sun: 1, rain: 0, snow: 0 };
+    };
+    let isNight = false;
+    const paintSky = () => {
+      const { hour, doy, dst } = nyClock();
+      const [rise, set] = sunTimes(doy, dst);
+      const W = scape.clientWidth, H = scape.clientHeight;
+      const k = Math.max(W / 1600, H / 1000);
+      const toVb = (px, py) => [(px - (W - 1600 * k) / 2) / k, 1000 - (H - py) / k];
+      // The sun and moon rise and set in the open strip right of the portrait (or near the right edge on narrow screens),
+      // between the hills (two thirds down the first screen) and just under the header.
+      const pr = document.querySelector('.portrait')?.getBoundingClientRect();
+      const wide = pr && pr.width && pr.left > W / 2;
+      const room = wide ? W - pr.right : W * .18;
+      const colX = wide ? pr.right + room / 2 : W * .84;
+      const R = clamp(room / 2 - 12, 26, 62);
+      const vh = Math.min(H, innerHeight);
+      const horizonY = vh * .68, topY = vh * .16;
+      const place = (p, e) => toVb(colX + (.5 - p) * Math.min(40, room / 3), horizonY - e * (horizonY - topY));
+      // How close the sun is to the horizon, in hours, for the dawn and dusk glow (strongest within ~45 minutes of it).
+      const edge = Math.min(Math.abs(hour - rise), Math.abs(hour - set));
+      const glow = clamp(1 - edge / 1.1);
+      let x, y;
+      isNight = hour < rise || hour > set;
+      if (!isNight) {
+        const p = (hour - rise) / (set - rise);
+        const e = Math.sin(Math.PI * p);
+        [x, y] = place(p, e);
+        sun.setAttribute('cx', x.toFixed(0)); sun.setAttribute('cy', y.toFixed(0));
+        sun.setAttribute('r', ((R + (1 - e) * 10) / k).toFixed(0));
+        scape.style.setProperty('--sun-a', (.12 + (1 - e) * .1).toFixed(3));
+        scape.style.setProperty('--moon-k', '0');
+      } else {
+        const len = 24 - (set - rise);
+        const p = ((hour - set + 24) % 24) / len;
+        const e = Math.sin(Math.PI * p);
+        [x, y] = place(p, e);
+        moon.setAttribute('transform', `translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(R * .7 / k / 42).toFixed(2)})`);
+        sun.setAttribute('cy', '1200');
+        scape.style.setProperty('--moon-k', clamp(e * 3).toFixed(2));
+      }
+      sky.style.setProperty('--gx', `${((W - 1600 * k) / 2 + x * k).toFixed(0)}px`);
+      sky.style.setProperty('--gy', `${Math.min(H - (1000 - y) * k, horizonY).toFixed(0)}px`);
+      sky.style.setProperty('--glow-k', (glow * weather.sun).toFixed(2));
+      // Night tint fades in over the hour after sunset and out over the hour before sunrise.
+      const night = isNight ? clamp(Math.min((hour - set + 24) % 24, (rise - hour + 24) % 24)) : 0;
+      sky.style.setProperty('--night-k', night.toFixed(2));
+      scape.style.setProperty('--sun-k', weather.sun);
+      scape.style.setProperty('--mist', weather.mist);
+    };
+    const setWeather = (code) => {
+      const forced = parseInt(q.get('ny-weather'), 10);
+      weather = fromCode(Number.isFinite(forced) ? forced : code);
+      paintSky();
+      startFall();
+    };
+    paintSky();
+    setInterval(paintSky, 10 * 60000);
+    addEventListener('resize', paintSky);
+
+    // Is the landscape on screen? Everything below pauses when it is not.
+    let onScreen = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        onScreen = en.isIntersecting;
+        scape.classList.toggle('is-off', !onScreen);
+        if (onScreen) startFall();
+      }).observe(scape);
+    }
+
+    // ---- Rain or snow on a canvas (desktop only, and not with reduced motion).
+    let cv = null, ctx = null, drops = [], running = false, last = 0;
+    const startFall = () => {
+      const amount = weather.rain || weather.snow;
+      if (reduce || lite || !amount) { if (cv) cv.hidden = true; return; }
+      if (!cv) { cv = document.createElement('canvas'); scape.appendChild(cv); ctx = cv.getContext('2d'); }
+      cv.hidden = false;
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const W = scape.clientWidth, H = scape.clientHeight;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(amount * W / (weather.rain ? 11 : 10));
+      const r = Math.random;
+      while (drops.length < n) drops.push({ x: r() * W, y: r() * H, z: .4 + r() * .6, ph: r() * 6.3 });
+      drops.length = n;
+      if (!running && onScreen) { running = true; last = performance.now(); requestAnimationFrame(fall); }
+    };
+    const fall = (now) => {
+      if (!onScreen || !(weather.rain || weather.snow) || cv.hidden) { running = false; return; }
+      const dt = Math.min(50, now - last) / 16.7; last = now;
+      const W = scape.clientWidth, H = scape.clientHeight;
+      const color = getComputedStyle(scape).getPropertyValue('--ridge').trim() || '#1c1b18';
+      const dark = !color.startsWith('#1');
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = ctx.fillStyle = color;
+      ctx.lineCap = 'round';
+      drops.forEach((d) => {
+        if (weather.rain) {
+          d.y += (9 + d.z * 7) * dt; d.x -= 2.2 * d.z * dt;
+          ctx.globalAlpha = (dark ? .32 : .24) * d.z;
+          ctx.lineWidth = .8 + d.z * .6;
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + 4.5 * d.z, d.y - 24 * d.z); ctx.stroke();
+        } else {
+          d.y += (.5 + d.z * .9) * dt; d.ph += .02 * dt; d.x += Math.sin(d.ph) * .4 * dt;
+          ctx.globalAlpha = (dark ? .55 : .3) * d.z;
+          ctx.beginPath(); ctx.arc(d.x, d.y, 1.1 + d.z * 2, 0, 6.3); ctx.fill();
+        }
+        if (d.y > H + 20) { d.y = -20; d.x = Math.random() * (W + 100); }
+        if (d.x < -40) d.x += W + 80;
+      });
+      requestAnimationFrame(fall);
+    };
+    if (window.nyWeather != null || q.has('ny-weather')) setWeather(window.nyWeather);
+    document.addEventListener('ny-weather', (e) => setWeather(e.detail));
+
+    // ---- Parallax: nearer ridges sink faster as the page scrolls; stops once the landscape is out of view.
+    if (reduce) return;
     const svgs = [...scape.querySelectorAll('svg')];
     let queued = false;
     const move = () => {
       queued = false;
       const y = Math.min(scrollY, scape.offsetHeight);
-      svgs.forEach((s) => { s.style.transform = `translateY(${(y * s.dataset.speed).toFixed(1)}px)`; });
+      svgs.forEach((sv) => { sv.style.transform = `translateY(${(y * sv.dataset.speed).toFixed(1)}px)`; });
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
     move();
+
+    // ---- Birds: every half minute or so, two or three ink birds cross the sky (daytime, desktop, no heavy weather).
+    if (lite) return;
+    const flock = () => {
+      setTimeout(flock, 25000 + Math.random() * 25000);
+      if (!onScreen || document.hidden || isNight || weather.rain > .5 || weather.snow > .5) return;
+      const W = scape.clientWidth, H = scape.clientHeight;
+      const ltr = Math.random() < .5;
+      const top = H * (.1 + Math.random() * .18);
+      const n = 2 + (Math.random() < .5 ? 1 : 0);
+      for (let i = 0; i < n; i++) {
+        const b = document.createElementNS(NS, 'svg');
+        b.setAttribute('class', 'bird');
+        b.setAttribute('viewBox', '0 0 22 10');
+        b.innerHTML = `<path d="M1 7 Q6 1 11 7 Q16 1 21 7" style="animation-delay:-${(Math.random() * .5).toFixed(2)}s"/>`;
+        const sc = .7 + Math.random() * .5;
+        const y0 = top + i * 14 + Math.random() * 10;
+        const from = ltr ? -60 - i * 40 : W + 60 + i * 40;
+        const to = ltr ? W + 80 : -80 - i * 40;
+        scape.appendChild(b);
+        b.animate([
+          { transform: `translate(${from}px, ${y0}px) scale(${sc})` },
+          { transform: `translate(${(from + to) / 2}px, ${y0 - 30 - Math.random() * 30}px) scale(${sc})` },
+          { transform: `translate(${to}px, ${y0 - 10}px) scale(${sc})` },
+        ], { duration: 22000 + Math.random() * 6000, delay: i * 500, easing: 'linear', fill: 'both' }).onfinish = () => b.remove();
+      }
+    };
+    setTimeout(flock, 6000 + Math.random() * 6000);
   })();
 </script>
 </body>
