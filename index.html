@@ -1,3 +1,1403 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zhiwei Tang · Research agents and evaluation</title><meta name="description" content="Selected research and software by Zhiwei Tang, a computer science graduate student at NYU."><style>
-*{box-sizing:border-box}html{background:#f6f4ec;color:#212e28;font:17px/1.6 system-ui}body{max-width:1080px;margin:auto;padding:0 5vw}header,footer{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #a9afa4}nav a,article a{margin-left:1em}a{color:#205b45;text-underline-offset:4px}main{padding:62px 0 30px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.06}h1{font-size:clamp(60px,10vw,112px);letter-spacing:-.065em;margin:8px 0 22px}h2{font-size:36px}h3{font-size:32px;margin:0}p{max-width:62ch}.intro{font-size:22px;max-width:46ch}section{margin-top:65px}article{display:grid;grid-template-columns:1fr 2fr;gap:28px;border-top:1px solid #a9afa4;padding:26px 0}article p{margin:0 0 12px}article a:first-of-type{margin:0}small{font:13px monospace;color:#476356}footer{border-top:1px solid #a9afa4;border-bottom:0}@media(max-width:600px){article{grid-template-columns:1fr;gap:12px}main{padding-top:35px}nav a{margin-left:.5em}}
-html{background:#f7f5ed;color:#242920;scroll-behavior:smooth}body{max-width:1340px}header strong{font:italic 23px Georgia,serif}header a,footer a{text-decoration:none}header{border-color:#8e9487}main{padding-top:48px}.cover{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:5vw}.cover h1{font-family:Baskerville,Georgia,serif;font-size:clamp(72px,8.4vw,125px);line-height:.88;margin:28px 0}.intro{font:21px/1.45 Georgia,serif;max-width:32ch}.record{display:flex;align-items:center;gap:12px;margin:32px 0 20px;font-size:14px}.disc{display:inline-block;width:35px;height:35px;border-radius:50%;background:radial-gradient(circle,#f7f5ed 0 5%,#ae482f 6% 22%,transparent 23%),repeating-radial-gradient(circle,#252b25 0 2px,#52564b 3px,#252b25 4px)}figure{margin:0}figure img{width:100%;height:clamp(280px,31vw,450px);object-fit:cover;display:block}figcaption{display:flex;justify-content:space-between;font:12px/1.5 monospace;color:#515a4b;margin-top:8px}a{color:#983f30}h2{font-style:italic;font-size:clamp(34px,4vw,58px);margin-bottom:24px}article{padding:30px 0}.notes{background:#e7eadd;padding:28px clamp(20px,4vw,62px);border-left:3px solid #718064}.notes h2{margin:0 0 12px}.notes p{font:22px/1.5 Georgia,serif;margin:0}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:720px){.cover{grid-template-columns:1fr;gap:26px}.cover h1{margin:18px 0}.cover img{height:240px}.record{margin:18px 0}header{padding:16px 0}main{padding-top:28px}section{margin-top:42px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><header><strong>Zhiwei Tang</strong><nav><a href="#work">Work</a><a href="#off-hours">Off hours</a><a href="resume.pdf">Résumé</a></nav></header><main><div class="cover"><div><small>COMPUTER SCIENCE / NEW YORK UNIVERSITY</small><h1>Zhiwei Tang</h1><p class="intro">I build research agents and study how reliably they answer questions that take more than one search.</p><div class="record"><span class="disc" aria-hidden="true"></span><span>Listening to K-pop &amp; <span lang="zh">国风古风</span></span></div><a href="https://github.com/LeonnelTang">GitHub profile ↗</a></div><figure><img src="woodland.jpg" alt="Sunlight filtering through a deep green woodland canopy"><figcaption><span>Woodland light</span><span>Photo · Unsplash</span></figcaption></figure></div><section id="work"><h2>Selected work</h2><article><div><small>PERSONAL PROJECT · 2026</small><h3>IterScholar</h3></div><div><p>I built an agent that periodically reconstructs its working context while searching computer science literature. Its interface lets readers follow each step of a search.</p><p>On the 50-question CS-DeepSearchQA benchmark I created, my fine-tuned model answered 17 questions correctly (34%).</p><a href="https://github.com/LeonnelTang/CS-DeepResearch">Explore the project ↗</a></div></article><article><div><small>RESEARCH · 2025–26</small><h3>ICBCBench</h3></div><div><p>How do you evaluate a financial research report when a correct conclusion can still rely on weak sources? At ICBC’s Big Data &amp; AI Lab, I co-authored a benchmark and led implementation of its evaluation toolkit. It checks factual answers, confidence calibration, citation consistency, and source quality.</p><a href="https://arxiv.org/abs/2606.17458">Read the paper ↗</a><a href="https://github.com/DeepFin-Intelligence/ICBCBench">Evaluation code ↗</a></div></article></section><section class="notes" id="off-hours"><h2>Off hours</h2><p>Away from the screen, I like experimenting in the kitchen, exploring parks and traveling.</p></section><section><h2>Education</h2><p><strong>New York University</strong><br>M.S. in Computer Science · Expected 2028</p><p><strong>East China Normal University</strong><br>B.Eng. in Software Engineering · 2026</p></section></main><footer>Zhiwei Tang<a href="resume.pdf">View résumé (PDF)</a></footer></body></html>
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhiwei Tang — Research agents &amp; evaluation</title>
+<meta name="description" content="Zhiwei Tang, an M.S. Computer Science student at NYU, builds deep research agents and benchmarks for evaluating them.">
+<meta name="author" content="Zhiwei Tang">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zhiwei Tang — Research agents &amp; evaluation">
+<meta property="og:description" content="M.S. Computer Science student at NYU building deep research agents and benchmarks for evaluating them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23c23a22'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='8' fill='none' stroke='%23f5f1e8' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Kaiti SC,STKaiti,KaiTi,Songti SC,serif' font-size='34' text-anchor='middle' fill='%23f5f1e8'%3E%E6%B1%A4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint; if Google Fonts is unreachable the page keeps its system fallbacks. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;text=%E6%B1%A4%E6%99%BA%E4%BC%9F%E5%A3%B9%E8%B4%B0%E5%8F%81%E8%82%86%E4%BC%8D%E4%BD%9C%E5%93%81%E7%BB%8F%E5%8E%86%E6%95%99%E8%82%B2%E8%AE%BA%E6%96%87%E9%97%B2%E6%9A%87%E4%B8%AD&amp;display=swap" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;text=%E6%B1%A4%E6%99%BA%E4%BC%9F%E5%A3%B9%E8%B4%B0%E5%8F%81%E8%82%86%E4%BC%8D%E4%BD%9C%E5%93%81%E7%BB%8F%E5%8E%86%E6%95%99%E8%82%B2%E8%AE%BA%E6%96%87%E9%97%B2%E6%9A%87%E4%B8%AD&amp;display=swap">
+</noscript>
+<script>
+  (() => {
+    const root = document.documentElement;
+    root.classList.remove('no-js');
+    root.classList.add('js');
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    } catch (e) {}
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('can-reveal');
+
+    // Language: English or Chinese. A saved choice wins; otherwise a Chinese browser gets Chinese.
+    // Text in the page comes in pairs (.en / .zh) and CSS shows one of them; scripts use i18n.t(en, zh).
+    let lang = 'en';
+    try {
+      const saved = localStorage.getItem('lang');
+      if (saved === 'en' || saved === 'zh') lang = saved;
+      else if ((navigator.languages || [navigator.language]).some((l) => /^zh/i.test(l || ''))) lang = 'zh';
+    } catch (e) {}
+    const titles = { en: document.title, zh: '汤智伟 — 研究智能体与评测' };
+    // Attributes that need translating carry data-zh-label (aria-label) or data-zh-alt (alt).
+    const attrs = [['label', 'aria-label'], ['alt', 'alt']];
+    const swapAttrs = () => attrs.forEach(([key, attr]) => {
+      const zhKey = 'zh' + key[0].toUpperCase() + key.slice(1);
+      const enKey = 'en' + key[0].toUpperCase() + key.slice(1);
+      document.querySelectorAll('[data-zh-' + key + ']').forEach((el) => {
+        if (!(enKey in el.dataset)) el.dataset[enKey] = el.getAttribute(attr) || '';
+        el.setAttribute(attr, lang === 'zh' ? el.dataset[zhKey] : el.dataset[enKey]);
+      });
+    });
+    const apply = () => {
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = titles[lang];
+    };
+    apply();
+    document.addEventListener('DOMContentLoaded', swapAttrs);
+    window.i18n = {
+      lang: () => lang,
+      t: (en, zh) => (lang === 'zh' ? zh : en),
+      set: (next) => {
+        lang = next === 'zh' ? 'zh' : 'en';
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        apply();
+        swapAttrs();
+        document.dispatchEvent(new Event('langchange'));
+      },
+    };
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5f1e8;
+    --card: #fbf9f4;
+    --sunken: #ece6d8;
+    --ink: #1c1b18;
+    --ink-2: #47443d;
+    --muted: #6f6a60;
+    --rule: #e2dbcc;
+    --rule-strong: #cdc4b2;
+    --accent: #b8321b;
+    --graphic: #d1442a;
+    --on-accent: #ffffff;
+    --seal: #c23a22;
+    --ok: #2d7a4f;
+    --band: #1c1b18;
+    --band-ink: #f2eee4;
+    --band-muted: #a9a397;
+    --band-rule: #3a3732;
+    --band-accent: #f07a5c;
+    --grain: .05;
+    --qing: #3e6471;
+    --wash-ink: 7%;
+    --wash-seal: 9%;
+    --grain-invert: 0;
+    --max: 1200px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --header: 64px;
+    --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --brush: "Ma Shan Zheng", "Kaiti SC", STKaiti, KaiTi, "Songti SC", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #121110; --card: #1a1917; --sunken: #0c0b0a;
+      --ink: #ede8de; --ink-2: #c8c2b5; --muted: #9b9588;
+      --rule: #292724; --rule-strong: #3b3833;
+      --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
+      --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
+      --grain: .04; --grain-invert: 1; --wash-ink: 4%; --wash-seal: 11%; --qing: #8db4c0;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121110; --card: #1a1917; --sunken: #0c0b0a;
+    --ink: #ede8de; --ink-2: #c8c2b5; --muted: #9b9588;
+    --rule: #292724; --rule-strong: #3b3833;
+    --accent: #f07a5c; --graphic: #ec6a4c; --on-accent: #121110; --seal: #cf4529; --ok: #5cc98d;
+    --band: #1a1917; --band-ink: #ede8de; --band-muted: #9b9588; --band-rule: #312f2b; --band-accent: #f07a5c;
+    --grain: .04; --grain-invert: 1; --wash-ink: 4%; --wash-seal: 11%; --qing: #8db4c0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-wrap: break-word; }
+  /* Paper grain behind everything. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); filter: invert(var(--grain-invert)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  /* Ink wash: three very faint blots of ink and seal red that drift slowly behind the page. */
+  .ink { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .ink i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+  .ink i:nth-child(1) { top: -18vmax; left: -14vmax; width: 62vmax; height: 52vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) var(--wash-ink), transparent), transparent); animation: drift-a 70s ease-in-out infinite alternate; }
+  .ink i:nth-child(2) { top: 8vmax; right: -20vmax; width: 56vmax; height: 60vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--seal) var(--wash-seal), transparent), transparent); animation: drift-b 86s ease-in-out infinite alternate; }
+  .ink i:nth-child(3) { bottom: -24vmax; left: 18vmax; width: 70vmax; height: 48vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) var(--wash-ink), transparent), transparent); animation: drift-c 100s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate(18vmax, 14vmax) rotate(25deg) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate(-16vmax, 20vmax) rotate(-30deg) scale(.85); } }
+  @keyframes drift-c { to { transform: translate(-12vmax, -18vmax) rotate(20deg) scale(1.2); } }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); transition: color .15s, text-decoration-color .15s; }
+  a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: color-mix(in srgb, var(--graphic) 24%, transparent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .no-js .needs-js { display: none !important; }
+  .skip { position: absolute; top: -80px; left: 16px; z-index: 50; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 500; text-decoration: none; }
+  .skip:focus { top: 12px; color: var(--paper); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* Language: every text comes as an .en / .zh pair and only the current one shows. */
+  html[lang^="zh"] .en, html:not([lang^="zh"]) .zh { display: none !important; }
+  html[lang^="zh"] body { letter-spacing: .01em; }
+  html[lang^="zh"] .eyebrow { letter-spacing: .14em; }
+  html[lang^="zh"] .name .zh { font-family: var(--brush); font-size: .9em; letter-spacing: .04em; }
+  html[lang^="zh"] .section-head h2 .zh { font-family: var(--brush); letter-spacing: .06em; }
+  html[lang^="zh"] .off, html[lang^="zh"] .contact-title { letter-spacing: .02em; }
+  html[lang^="zh"] .off em { font-style: normal; }
+  html[lang^="zh"] .contact-title { max-width: 14em; }
+  .lang-toggle { font: 600 12px/1 var(--mono); }
+  .lang-toggle .en { font: 400 18px/1 var(--brush); }
+
+  /* Seal monogram (汤). The strokes use the page colour, like a carved seal. */
+  .seal-bg { fill: var(--seal); }
+  .seal-line { fill: none; stroke: var(--paper); stroke-width: 2.4; }
+  .seal-char { fill: var(--paper); font-family: var(--brush); font-size: 40px; text-anchor: middle; dominant-baseline: central; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color .25s; }
+  /* The see-through header needs color-mix(); older browsers keep the solid one. */
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) and (background: color-mix(in srgb, red 50%, blue)) {
+    .site-header { background: color-mix(in srgb, var(--paper) 82%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+  }
+  .site-header.is-stuck { border-bottom-color: var(--rule); }
+  .bar { display: flex; align-items: center; gap: 20px; height: var(--header); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+  .brand:hover { color: var(--ink); }
+  .brand .seal { flex: none; width: 28px; height: 28px; }
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .nav a { position: relative; display: block; padding: 7px 12px; border-radius: 999px; color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: color .15s, background-color .15s; }
+  .nav a::after { content: ""; position: absolute; bottom: 1px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--graphic); transform: scale(0); transition: transform .2s; }
+  .nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .nav a[aria-current="true"] { color: var(--ink); }
+  .nav a[aria-current="true"]::after { transform: scale(1); }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 899px) { .nav { display: none; } .tools { margin-left: auto; } }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 500 15px/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+  .btn:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-primary { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn svg, .icon-btn svg, .copy svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .btn svg { width: 16px; height: 16px; }
+  .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; transition: color .15s, border-color .15s; }
+  .icon-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .theme-toggle .i-sun, .theme-toggle[data-mode="dark"] .i-moon { display: none; }
+  .theme-toggle[data-mode="dark"] .i-sun { display: block; }
+  .pill-link { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 500 14px/1 var(--sans); text-decoration: none; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+  .pill-link:hover { border-color: var(--ink); background: var(--card); color: var(--ink); }
+  .arr { display: inline-block; color: var(--muted); transition: transform .2s, color .2s; }
+  .pill-link:hover .arr { color: var(--accent); transform: translate(2px, -2px); }
+  .pill-link[aria-expanded] .arr { transform: none; }
+  .pill-link[aria-expanded="true"] .arr { transform: rotate(180deg); }
+  .copy { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); color: var(--ink-2); font: 500 13px/1 var(--sans); cursor: pointer; transition: color .15s, border-color .15s; }
+  .copy:hover { border-color: var(--ink-2); color: var(--ink); }
+  .copy svg { width: 14px; height: 14px; }
+  .linkish { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: .2em; cursor: pointer; }
+  .linkish:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+  /* Hero */
+  .hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(56px, 8vw, 112px); }
+  .eyebrow { margin: 0 0 18px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
+  .name { margin: 0; color: var(--ink); font: 400 clamp(3rem, 1.4rem + 8.4vw, 8.4rem)/.92 var(--serif); letter-spacing: -0.025em; }
+  .stamp { display: inline-block; width: .42em; height: .42em; margin-left: .16em; vertical-align: .34em; transform: rotate(7deg); }
+  /* Name on the left, photo on the right. On small phones the photo sits above the name. */
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "title"; gap: 20px; }
+  .hero-title { grid-area: title; min-width: 0; }
+  .portrait { grid-area: photo; position: relative; width: 84px; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--sunken); }
+  @media (min-width: 600px) {
+    .hero-top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title photo"; align-items: end; gap: 32px; }
+    .portrait { width: clamp(112px, 13vw, 176px); }
+  }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .4s; }
+  .portrait.has-photo img, .no-js .portrait img { opacity: 1; }
+  /* Placeholder shown until photo.jpg exists. */
+  .portrait-blank { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--rule-strong); }
+  .portrait.has-photo .portrait-blank { display: none; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: clamp(32px, 4.5vw, 60px); }
+  /* Phone order: intro, photos, Now, latest. Desktop: intro and latest on the left, Now on the right, the photo strip full width below. */
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr auto; grid-template-areas: "intro now" "latest now" "photos photos"; gap: 40px clamp(40px, 5vw, 72px); }
+    .intro { grid-area: intro; }
+    .hero-photos { grid-area: photos; }
+    .now { grid-area: now; align-self: start; }
+    .latest { grid-area: latest; align-self: start; }
+  }
+  /* Life photos: a strip of portrait cards that slides along one card at a time and can be swiped or scrolled. */
+  .hero-photos { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .reel { display: flex; gap: 12px; height: clamp(230px, 64vw, 340px); margin: 0; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; list-style: none; border-radius: 18px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+  .reel::-webkit-scrollbar { display: none; }
+  .reel:focus-visible { outline-offset: 4px; }
+  @media (min-width: 960px) { .reel { height: clamp(300px, 27vw, 360px); } }
+  .reel.at-end { -webkit-mask: none; mask: none; }
+  /* Each photo is mounted like an album leaf (册页): a paper margin round an inset picture. */
+  .snap { position: relative; flex: none; height: 100%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule-strong); border-radius: 18px; background: var(--card); }
+  .snap::before { content: ""; position: absolute; inset: 5px; border-radius: 13px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--rule); }
+  .snap img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 13px; object-fit: cover; opacity: 0; transition: opacity .6s ease, scale .8s cubic-bezier(.2, .7, .2, 1); }
+  .snap.has-photo img, .no-js .snap img { opacity: 1; }
+  @media (hover: hover) { .snap:hover img { scale: 1.05; } }
+  /* Placeholder shown until a photo loads. */
+  .snap-blank { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; fill: none; stroke: var(--rule-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+  .snap.has-photo .snap-blank { display: none; }
+  /* Previous / pause / next. */
+  .reel-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .reel-controls[hidden] { display: none; }
+  .reel-count { margin-right: auto; color: var(--muted); font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; }
+  .reel-controls .icon-btn { width: 32px; height: 32px; }
+  .reel-controls svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .reel-controls [data-reel-pause] svg { fill: currentColor; stroke: none; }
+  [data-reel-pause] .i-play, [data-reel-pause][aria-pressed="true"] .i-pause { display: none; }
+  [data-reel-pause][aria-pressed="true"] .i-play { display: block; }
+  /* Now card: what I'm up to, with New York time and my latest GitHub push filled in live. */
+  .now { padding: 16px 18px 14px; border: 1px solid var(--rule); border-radius: 18px; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+  .now-k { margin: 0; color: var(--accent); font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .now-clock { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 500 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+  .now-clock svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .now-list { margin: 0; }
+  .now-list > div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.5; }
+  .now-list > div:first-child { border-top: 0; }
+  .now-list > div[hidden] { display: none; }
+  .now-list dt { padding-top: 2px; color: var(--muted); font: 500 12px/1.6 var(--mono); }
+  .now-list dd { margin: 0; color: var(--ink-2); }
+  .now-list dd a { color: var(--ink); }
+  .now-list cite { font-style: italic; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 12px; height: 11px; margin-right: 7px; vertical-align: -1px; }
+  .eq i { flex: 1; height: 100%; border-radius: 1px; background: var(--graphic); transform-origin: bottom; animation: eq 1s ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+  .eq i:nth-child(3) { animation-duration: 1.15s; animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .now-foot { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--muted); font: 500 11.5px/1.5 var(--mono); }
+  .latest-k { margin: 0 0 8px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .latest ol { margin: 0; padding: 0; list-style: none; }
+  .latest li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+  .latest li:last-child { border-bottom: 1px solid var(--rule); }
+  .latest time { padding-top: 1px; color: var(--muted); font: 500 12px/1.6 var(--mono); }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 13px 7px 11px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); color: var(--ink-2); font: 500 12.5px/1 var(--mono); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+
+  /* Figures */
+  .figure { margin: 0; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 20px; background: var(--card); }
+  .fig-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin: 0 0 14px; color: var(--muted); font: 500 12px/1.4 var(--mono); }
+  .fig-head > span:first-child { text-wrap: balance; }
+  .fig-head b { margin-right: 8px; color: var(--accent); font-weight: 600; }
+  .fig-step { font-variant-numeric: tabular-nums; }
+  .figure figcaption { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .chart-wrap { position: relative; height: clamp(210px, 22vw, 270px); }
+  .chart { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  /* Fig. 2's last frame, built into the page for visitors without JavaScript. */
+  .js .chart-static { display: none; }
+  .chart path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .axis, .chart .tick { stroke: var(--rule-strong); stroke-width: 1; }
+  .chart .limit { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
+  .chart .react { stroke: var(--qing); stroke-width: 1.75; }
+  .chart .tra { stroke: var(--graphic); stroke-width: 2.5; }
+  .chart .playhead { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 2 3; transition: opacity .3s; }
+  .chart .dot-react { fill: var(--qing); stroke: var(--card); stroke-width: 2; transition: opacity .2s; }
+  .chart .dot-tra { fill: var(--graphic); stroke: var(--card); stroke-width: 2; }
+  .chart .label { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+  .chart .full { opacity: 0; transition: opacity .3s; }
+  .chart .full.on { opacity: 1; }
+  .chart .full-mark { stroke: var(--ink); stroke-width: 1.75; }
+  .chart .full-label { fill: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .legend li { display: flex; align-items: center; gap: 9px; }
+  .legend li::before { content: ""; flex: none; width: 18px; border-top: 2px solid var(--qing); }
+  .legend .l-tra::before { border-top: 3px solid var(--graphic); }
+
+  /* Sections */
+  .section-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 44px 0 80px; border-top: 1px solid var(--rule); }
+  @media (min-width: 960px) {
+    .section-inner { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 48px; padding: 60px 0 112px; }
+    .section-head { position: sticky; top: calc(var(--header) + 32px); align-self: start; }
+  }
+    .idx { display: block; margin-bottom: 14px; color: var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; }
+  /* In Chinese the numbers become small seals: 壹 贰 叁 肆 伍. */
+  html[lang^="zh"] .idx { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 18px; border-radius: 6px; background: var(--seal); color: var(--paper); font: 400 21px/1 var(--brush); letter-spacing: 0; box-shadow: inset 0 0 0 2.5px var(--seal), inset 0 0 0 3.7px var(--paper); transform: rotate(-4deg); }
+  /* A brush stroke under each section title, painted in when the section arrives. */
+  .section-head h2::after { content: ""; display: block; width: 96px; height: 11px; margin-top: 14px; background: var(--accent); opacity: .85; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12C30 6 72 3 120 4c19 0 33 2 37 5-2 3-13 4-31 5-40 2-80 3-117 5-7 0-10-5-5-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12C30 6 72 3 120 4c19 0 33 2 37 5-2 3-13 4-31 5-40 2-80 3-117 5-7 0-10-5-5-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .can-reveal .section-head h2::after { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.6, 0, .2, 1) .45s; }
+  .can-reveal .section-head.is-in h2::after { clip-path: inset(0); }
+  .section-head h2 { margin: 0; font: 400 clamp(2.2rem, 1.8rem + 1.4vw, 3rem)/1.02 var(--serif); letter-spacing: -0.012em; }
+
+  /* Projects */
+  .project + .project { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--rule); }
+  .project-head { margin-bottom: 22px; }
+  .meta { margin: 0 0 12px; color: var(--muted); font: 500 12.5px/1.5 var(--mono); }
+  .project h3 { margin: 0; font: 400 clamp(2.4rem, 1.9rem + 1.8vw, 3.4rem)/1 var(--serif); letter-spacing: -0.018em; }
+  .sub { margin: 10px 0 0; color: var(--ink-2); font-size: 1.12rem; }
+  .prose p { max-width: 64ch; margin: 0 0 16px; color: var(--ink-2); }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose a { color: var(--ink); }
+  .project .figure { margin: 30px 0; }
+  .role { margin-top: 30px; }
+  .role-k { display: block; margin-bottom: 8px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+
+  /* Fig. 3: one Think–Report–Action round */
+  .loop-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin: 0; padding: 0; list-style: none; }
+  .loop-steps li { position: relative; padding: 14px 16px 15px; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--paper); }
+  .loop-steps li + li::before { content: "→"; position: absolute; top: 50%; left: -15px; color: var(--muted); font: 15px/1 var(--sans); transform: translate(-50%, -50%); }
+  .step-k { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+  .step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--graphic); color: var(--on-accent); font: 600 11px/1 var(--mono); }
+  .step-v { display: block; margin-top: 6px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .loop-back { position: relative; height: 22px; margin: 0 calc(100% / 6 - 10px); border: 1.5px dashed var(--graphic); border-top: 0; border-radius: 0 0 14px 14px; opacity: .8; }
+  .loop-back::before { content: ""; position: absolute; top: -2px; left: -6.75px; border: 6px solid transparent; border-top: 0; border-bottom: 8px solid var(--graphic); }
+  .carry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--ink-2); font-size: 14px; }
+  .chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--graphic) 13%, transparent); color: var(--ink); font: 500 12.5px/1.6 var(--mono); }
+  .chip-n { background: color-mix(in srgb, var(--qing) 13%, transparent); }
+
+  /* Fig. 1: two evaluation tracks */
+  .tracks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .tracks li { display: grid; grid-template-columns: minmax(9rem, 13rem) 24px minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 14px 16px; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--paper); }
+  .t-in { color: var(--ink); font-weight: 600; line-height: 1.35; }
+  .t-in small { display: block; margin-bottom: 3px; color: var(--muted); font: 500 11.5px/1.4 var(--mono); }
+  .t-arrow { color: var(--graphic); text-align: center; }
+  .t-out { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Numbers */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 30px 0 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+  .stats li { padding: 18px 20px 4px 0; }
+  .stats li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
+  .stats strong { display: block; color: var(--ink); font: 400 clamp(2.1rem, 1.7rem + 1.2vw, 2.7rem)/1.05 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+  .stats .to { margin: 0 .22em; color: var(--muted); font-family: var(--sans); font-size: .48em; vertical-align: .28em; }
+  .cap { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .split { display: flex; gap: 3px; height: 8px; margin-top: 12px; }
+  .split i, .sw { border-radius: 2px; }
+  .s-pub { flex: 120; background: var(--qing); }
+  .s-held { flex: 60; background: repeating-linear-gradient(-45deg, var(--muted) 0 1.5px, transparent 1.5px 4.5px); box-shadow: inset 0 0 0 1px var(--muted); }
+  .split-key { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; color: var(--muted); font: 500 11.5px/1.4 var(--mono); }
+  .split-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 10px; height: 8px; }
+
+  /* Experience & education */
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .rows > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 6px 28px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  .rows > li:first-child { padding-top: 0; border-top: 0; }
+  .rows > li:last-child { padding-bottom: 0; }
+  .when { margin: 6px 0 0; color: var(--muted); font: 500 12.5px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+  .rows h3 { margin: 0; font: 400 clamp(1.55rem, 1.35rem + .6vw, 1.85rem)/1.15 var(--serif); letter-spacing: -0.008em; }
+  .where { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+  .detail { max-width: 62ch; margin: 12px 0 0; color: var(--ink-2); }
+
+  /* Publication */
+  .pub-venue { margin: 0 0 12px; color: var(--muted); font: 500 12.5px/1.5 var(--mono); }
+  .pub-title { max-width: 32ch; margin: 0; font: 400 clamp(1.7rem, 1.4rem + 1vw, 2.2rem)/1.15 var(--serif); letter-spacing: -0.006em; }
+  .pub-title a { color: var(--ink); }
+  .pub-title a:hover { color: var(--accent); }
+  .pub-authors { margin: 14px 0 0; color: var(--ink-2); }
+  .pub-authors strong { color: var(--ink); font-weight: 600; }
+  .bib { margin-top: 16px; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--sunken); }
+  .bib-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--rule); color: var(--muted); font: 500 12px/1.4 var(--mono); }
+  .bib pre { margin: 0; padding: 16px 20px 18px; overflow-x: auto; color: var(--ink-2); font: 13px/1.65 var(--mono); }
+
+  /* Off hours */
+  .off { max-width: 26ch; margin: 0; color: var(--ink); font: 400 clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem)/1.25 var(--serif); letter-spacing: -0.006em; }
+  .off em { color: var(--accent); }
+
+  /* Contact band */
+  .band { position: relative; margin-top: clamp(72px, 10vw, 140px); background: var(--band); color: var(--band-ink); }
+  /* 远山: ink-wash hills rising out of the footer, the far ones paler. They rise a little as the footer scrolls in. */
+  .hills { position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: clamp(64px, 9vw, 132px); pointer-events: none; }
+  .hills svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hills path { fill: var(--band); }
+  .hills .far { opacity: .22; }
+  .hills .mid { opacity: .5; }
+  @keyframes hill-far { from { transform: translateY(46%); } }
+  @keyframes hill-mid { from { transform: translateY(24%); } }
+  @supports (animation-timeline: view()) {
+    .can-reveal .hills .far { animation: hill-far linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .can-reveal .hills .mid { animation: hill-mid linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+  .band-inner { padding-top: clamp(64px, 9vw, 120px); padding-bottom: 28px; }
+  .band .eyebrow { color: var(--band-muted); }
+  .contact-title { max-width: 16ch; margin: 0; color: var(--band-ink); font: 400 clamp(2.5rem, 1.5rem + 4vw, 5rem)/1 var(--serif); letter-spacing: -0.022em; }
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: clamp(28px, 4vw, 44px); }
+  .mail { color: var(--band-ink); font: 400 clamp(1.5rem, 1.05rem + 1.9vw, 2.4rem)/1.2 var(--serif); text-decoration-color: var(--band-rule); text-underline-offset: .18em; }
+  .mail:hover { color: var(--band-accent); }
+  .band .copy, .band .pill-link { border-color: var(--band-rule); background: transparent; color: var(--band-ink); }
+  .band .copy:hover, .band .pill-link:hover { border-color: var(--band-ink); color: var(--band-ink); }
+  .band .arr { color: var(--band-muted); }
+  .band .pill-link:hover .arr { color: var(--band-accent); }
+  .band :focus-visible { outline-color: var(--band-accent); }
+  .band-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(64px, 9vw, 112px); padding-top: 20px; border-top: 1px solid var(--band-rule); color: var(--band-muted); font: 500 12.5px/1.5 var(--mono); }
+  .colophon p { margin: 0; }
+  .colophon a { color: var(--band-muted); text-decoration: none; }
+  .colophon a:hover { color: var(--band-ink); }
+
+  /* Scroll reveal (only when JS and motion are available). */
+  /* Blocks come in like ink spreading on paper: blurred and faint, then sharp. */
+  .can-reveal .reveal { opacity: 0; filter: blur(9px); transform: translateY(10px); transition: opacity 1s cubic-bezier(.2, .7, .2, 1), filter 1.1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .can-reveal .reveal.is-in { opacity: 1; filter: none; transform: none; }
+
+  /* Opening sequence: the hero comes in piece by piece, then the seal stamps down. */
+  @keyframes rise { from { opacity: 0; translate: 0 22px; } }
+  @keyframes drop-in { from { opacity: 0; translate: 0 34px; scale: .94; } }
+  @keyframes stamp { 0% { opacity: 0; scale: 2.4; } 55% { opacity: 1; scale: .9; } 75% { scale: 1.06; } 100% { scale: 1; } }
+  .can-reveal .hero .eyebrow, .can-reveal .hero .name, .can-reveal .portrait, .can-reveal .status, .can-reveal .cta li, .can-reveal .latest-k, .can-reveal .latest li { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .can-reveal .hero .eyebrow { animation-delay: .05s; }
+  .can-reveal .hero .name { animation-delay: .15s; }
+  .can-reveal .stamp { animation: stamp .55s cubic-bezier(.3, .6, .3, 1) .9s both; }
+  .can-reveal .portrait { animation-delay: .3s; }
+  .can-reveal .status { animation-delay: .4s; }
+  .can-reveal .cta li:nth-child(1) { animation-delay: .48s; }
+  .can-reveal .cta li:nth-child(2) { animation-delay: .54s; }
+  .can-reveal .cta li:nth-child(3) { animation-delay: .6s; }
+  .can-reveal .hero-photos { animation: drop-in 1s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  .can-reveal .now { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .62s both; }
+  .can-reveal .latest-k { animation-delay: .7s; }
+  .can-reveal .latest li:nth-child(1) { animation-delay: .78s; }
+  .can-reveal .latest li:nth-child(2) { animation-delay: .86s; }
+  .can-reveal .latest li:nth-child(3) { animation-delay: .94s; }
+
+  /* Inside a block that scrolls in, its parts follow one after another. */
+  .can-reveal .reveal :is(.tracks li, .loop-steps li, .carry .chip, .stats li, .actions li),
+  .can-reveal .rows.reveal > li { opacity: 0; translate: 0 14px; transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms + 200ms); }
+  .can-reveal .reveal.is-in :is(.tracks li, .loop-steps li, .carry .chip, .stats li, .actions li),
+  .can-reveal .rows.reveal.is-in > li { opacity: 1; translate: none; }
+  .can-reveal .reveal .loop-back { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.6, 0, .2, 1) .65s; }
+  .can-reveal .reveal.is-in .loop-back { clip-path: inset(0 0 0 0); }
+  .can-reveal .reveal .split i { scale: 0 1; transform-origin: left; transition: scale 1s cubic-bezier(.2, .7, .2, 1) .6s; }
+  .can-reveal .reveal .split .s-held { transition-delay: 1s; }
+  .can-reveal .reveal.is-in .split i { scale: 1 1; }
+
+  @media (max-width: 480px) { .eyebrow { font-size: 11px; letter-spacing: .04em; } }
+  @media (max-width: 640px) {
+    .loop-steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .loop-steps li + li::before { content: "↓"; top: -13px; left: 50%; }
+    .loop-back { display: none; }
+    .tracks li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .t-arrow { display: none; }
+    .stats { grid-template-columns: minmax(0, 1fr); }
+    .stats li, .stats li + li { padding: 16px 0 8px; border-left: 0; }
+    .stats li + li { border-top: 1px solid var(--rule); }
+    .rows > li { grid-template-columns: minmax(0, 1fr); }
+    .when { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pulse, .ink i, .eq i { animation: none; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    body::before, .ink, .hills, .site-header, .skip, .needs-js, .copy, .pulse { display: none !important; }
+    .reveal, .reveal * { opacity: 1 !important; filter: none !important; transform: none !important; translate: none !important; scale: none !important; clip-path: none !important; }
+    /* Keep each section title on the same page as what follows it. */
+    .section-inner { display: block; }
+    .section-head { position: static; margin-bottom: 28px; }
+    .section-head, .band .eyebrow { break-after: avoid; }
+    .figure, .rows > li, #contact, .section-head, .off { break-inside: avoid; }
+    .section-head h2::after { clip-path: none !important; }
+    .js .portrait:not(.has-photo) { display: none; }
+    .band { background: none; }
+    .band * { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="ink" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg class="seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="seal-bg" x="1" y="1" width="62" height="62" rx="12"/><rect class="seal-line" x="6.5" y="6.5" width="51" height="51" rx="7.5"/><text class="seal-char" x="32" y="33">汤</text></svg>
+      <span><span class="en">Zhiwei Tang</span><span class="zh" lang="zh-CN">汤智伟</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections" data-zh-label="栏目">
+      <ul>
+        <li><a href="#work"><span class="en">Work</span><span class="zh" lang="zh-CN">作品</span></a></li>
+        <li><a href="#experience"><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></a></li>
+        <li><a href="#education"><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></a></li>
+        <li><a href="#publications"><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></a></li>
+        <li><a href="#contact"><span class="en">Contact</span><span class="zh" lang="zh-CN">联系</span></a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn lang-toggle needs-js" type="button" data-lang-toggle><span class="en" lang="zh-CN" aria-hidden="true">中</span><span class="zh" lang="en" aria-hidden="true">EN</span><span class="sr-only en" lang="zh-CN">切换到中文</span><span class="sr-only zh" lang="en">Switch to English</span></button>
+      <button class="icon-btn theme-toggle needs-js" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+      <a class="btn btn-sm" href="Zhiwei_Tang_Resume.pdf"><span class="en">Résumé</span><span class="zh" lang="zh-CN">简历</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" id="top" aria-labelledby="name">
+    <div class="hero-top">
+      <div class="hero-title">
+        <p class="eyebrow"><span class="en">M.S. Computer Science&nbsp;· New York University</span><span class="zh" lang="zh-CN">纽约大学&nbsp;· 计算机科学硕士</span></p>
+        <h1 class="name" id="name"><span class="en">Zhiwei Tang</span><span class="zh" lang="zh-CN">汤智伟</span><svg class="stamp" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <filter id="stamp-ink" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="noise"/>
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="wear"/>
+              <feComposite in="SourceGraphic" in2="wear" operator="in"/>
+            </filter>
+            <g filter="url(#stamp-ink)"><rect class="seal-bg" x="1" y="1" width="62" height="62" rx="9"/><rect class="seal-line" x="6.5" y="6.5" width="51" height="51" rx="5"/><text class="seal-char" x="32" y="33">汤</text></g>
+          </svg></h1>
+      </div>
+      <!-- Photo: save a portrait as photo.jpg next to this file and it replaces the placeholder. -->
+      <div class="portrait">
+        <svg class="portrait-blank" viewBox="0 0 40 50" aria-hidden="true" focusable="false"><circle cx="20" cy="19" r="7.5"/><path d="M4 50c0-10 7.2-16.5 16-16.5S36 40 36 50z"/></svg>
+        <img src="photo.jpg" alt="Photo of Zhiwei Tang" data-zh-alt="汤智伟的照片" width="800" height="1000" decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="intro">
+        <p class="status"><span class="pulse" aria-hidden="true"></span><span class="en">Open to Summer 2027 internships</span><span class="zh" lang="zh-CN">正在寻找 2027 年暑期实习</span></p>
+        <ul class="cta" aria-label="Contact" data-zh-label="联系方式">
+          <li><a class="btn btn-primary" href="mailto:tzw20031220@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="en">Email me</span><span class="zh" lang="zh-CN">发邮件</span></a></li>
+          <li><a class="btn" href="https://github.com/LeonnelTang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>GitHub</a></li>
+          <li><a class="btn" href="Zhiwei_Tang_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span class="en">Résumé (PDF)</span><span class="zh" lang="zh-CN">简历（PDF）</span></a></li>
+        </ul>
+      </div>
+      <!-- Life photos: list them in #photo-list just below (put the files in the photos folder). The strip slides along by itself and can be swiped. -->
+      <section class="hero-photos" aria-roledescription="carousel" aria-label="Life photos" data-zh-label="生活照片" data-photos>
+        <ul class="reel" tabindex="0" aria-label="Life photos" data-zh-label="生活照片" data-reel>
+          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
+          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
+          <li class="snap"><svg class="snap-blank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 2.5-2 4.5 4"/></svg></li>
+        </ul>
+        <div class="reel-controls needs-js" hidden>
+          <span class="reel-count" aria-hidden="true" data-reel-count></span>
+          <button class="icon-btn" type="button" data-reel-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <button class="icon-btn" type="button" data-reel-pause aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L8.5 4.6A1 1 0 0 0 7 5.5z"/></svg></button>
+          <button class="icon-btn" type="button" data-reel-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
+      </section>
+      <!-- One entry per photo: "src" is the file, "en" and "zh" describe it (read out by screen readers). Optional "pos" (e.g. "50% 20%") moves the crop. -->
+      <script type="application/json" id="photo-list">
+      [
+        {"src": "photos/0e5f18cdd2e0fa65e87699980b0d249d.jpg", "en": "Sipping watermelon juice in a café", "zh": "在咖啡馆喝西瓜汁"},
+        {"src": "photos/47a61b6a150003a24ead9e4ef56748b0.jpg", "en": "Coffee in hand on a Paris-style street corner", "zh": "拿着咖啡站在巴黎风格的街角"},
+        {"src": "photos/4a4594921d74251cdfb3c918efc429f3.jpg", "en": "In a shirt and tie in front of a colourful carousel", "zh": "穿着衬衫领带站在彩色旋转木马前"},
+        {"src": "photos/a080a2c28456721552504e97af44f2ce.jpg", "en": "In my graduation gown, reading by a classroom window", "zh": "穿着学位服在教室窗边看书"},
+        {"src": "photos/9d799fe265ac6d4a35ca9890afe09b63.jpg", "en": "Holding up my graduation cap by a lake below snowy mountains", "zh": "在雪山下的湖边举起学位帽"},
+        {"src": "photos/b81a1778cc70dd3e9fa3a38c13f335fb.jpg", "en": "On the rocks by the sea at sunset", "zh": "傍晚站在海边的礁石上"},
+        {"src": "photos/be6eaecb67218ac72a4e55bfd7bee4ef.jpg", "en": "Holding a lamb on a grassland below snowy mountains", "zh": "在雪山下的草原上抱着小羊"}
+      ]
+      </script>
+      <!-- Now: edit the rows below and the "Updated" date when things change. The clock, GitHub, music and weather rows fill in by themselves. -->
+      <section class="now" aria-labelledby="now-title">
+        <div class="now-head">
+          <h2 class="now-k" id="now-title"><span class="en">Now</span><span class="zh" lang="zh-CN">此刻</span></h2>
+          <span class="now-clock needs-js"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="en">New York</span><span class="zh" lang="zh-CN">纽约</span> · <time data-clock></time></span>
+        </div>
+        <dl class="now-list">
+          <div><dt><span class="en">Studying</span><span class="zh" lang="zh-CN">学业</span></dt><dd><span class="en">First semester of the M.S. in Computer Science at NYU Tandon</span><span class="zh" lang="zh-CN">纽约大学 Tandon 工程学院计算机科学硕士，第一学期</span></dd></div>
+          <div data-gh hidden><dt>GitHub</dt><dd><span class="en">Pushed to</span><span class="zh" lang="zh-CN">推送到</span> <a data-gh-repo href="https://github.com/LeonnelTang"></a> · <span data-gh-when></span></dd></div>
+          <!-- Reading: type the book (title and author) into both spans below. While they are empty the row stays hidden. -->
+          <div data-reading hidden><dt><span class="en">Reading</span><span class="zh" lang="zh-CN">在读</span></dt><dd><span class="en"><cite>Sophie’s World</cite> — Jostein Gaarder</span><span class="zh" lang="zh-CN">《苏菲的世界》— 乔斯坦·贾德</span></dd></div>
+          <div data-music><dt data-music-k><span class="en">Listening</span><span class="zh" lang="zh-CN">在听</span></dt><dd data-music-v><span class="en">K-pop and Chinese guofeng</span><span class="zh" lang="zh-CN">K-pop 和国风</span></dd></div>
+          <div data-weather hidden><dt><span class="en">Weather</span><span class="zh" lang="zh-CN">天气</span></dt><dd data-weather-v></dd></div>
+        </dl>
+        <p class="now-foot"><span class="en">Updated</span><span class="zh" lang="zh-CN">更新于</span> <time datetime="2026-11-27" data-ago>Nov 27, 2026</time></p>
+      </section>
+      <div class="latest">
+        <p class="latest-k"><span class="en">Latest</span><span class="zh" lang="zh-CN">近况</span></p>
+        <ol>
+          <li><time datetime="2026-09"><span class="en">Sep 2026</span><span class="zh" lang="zh-CN">2026.09</span></time><span><span class="en">Started the M.S. in Computer Science at NYU Tandon</span><span class="zh" lang="zh-CN">进入纽约大学 Tandon 工程学院攻读计算机科学硕士</span></span></li>
+          <li><time datetime="2026-06"><span class="en">Jun 2026</span><span class="zh" lang="zh-CN">2026.06</span></time><span><span class="en">ICBCBench preprint released on <a href="https://arxiv.org/abs/2606.17458">arXiv</a></span><span class="zh" lang="zh-CN">ICBCBench 预印本发布于 <a href="https://arxiv.org/abs/2606.17458">arXiv</a></span></span></li>
+          <li><time datetime="2026-06"><span class="en">Jun 2026</span><span class="zh" lang="zh-CN">2026.06</span></time><span><span class="en">Graduated from ECNU with a B.Eng. in Software Engineering</span><span class="zh" lang="zh-CN">毕业于华东师范大学，获软件工程学士学位</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work" aria-labelledby="work-title">
+    <div class="section-inner">
+      <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">01</span><span class="zh" lang="zh-CN">壹</span></span><h2 id="work-title"><span class="en">Selected work</span><span class="zh" lang="zh-CN">作品</span></h2></header>
+      <div>
+        <article class="project reveal" id="icbcbench" aria-labelledby="icbcbench-title">
+          <header class="project-head">
+            <p class="meta"><span class="en">Research Intern · ICBC Big Data &amp; AI Lab · 2025–26</span><span class="zh" lang="zh-CN">研究实习生 · 工商银行大数据与人工智能实验室 · 2025–26</span></p>
+            <h3 id="icbcbench-title">ICBCBench</h3>
+            <p class="sub"><span class="en">A benchmark for deep research agents in finance</span><span class="zh" lang="zh-CN">面向金融领域深度研究智能体的评测基准</span></p>
+          </header>
+          <div class="prose">
+            <p><span class="en">A financial report can reach a correct conclusion from weak sources, so ICBCBench scores deep research on two tracks (Fig. 1). It was developed with experts from financial and academic organizations, and part of it is held out for hidden evaluation.</span><span class="zh" lang="zh-CN">一份金融报告即使依据薄弱的来源，也可能得出正确的结论，所以 ICBCBench 从两条赛道评估深度研究（图 1）。基准由金融和学术机构的专家共同构建，其中一部分题目不公开，留作隐藏评测。</span></p>
+          </div>
+          <figure class="figure">
+            <div class="fig-head"><span><b><span class="en">Fig. 1</span><span class="zh" lang="zh-CN">图 1</span></b><span class="en">Two evaluation tracks</span><span class="zh" lang="zh-CN">两条评测赛道</span></span></div>
+            <ul class="tracks">
+              <li><span class="t-in"><small><span class="en">Track 1</span><span class="zh" lang="zh-CN">赛道一</span></small><span class="en">Objective questions</span><span class="zh" lang="zh-CN">客观题</span></span><span class="t-arrow" aria-hidden="true">→</span><span class="t-out"><span class="chip chip-n"><span class="en">accuracy</span><span class="zh" lang="zh-CN">准确率</span></span><span class="chip chip-n"><span class="en">confidence calibration (RMSCE)</span><span class="zh" lang="zh-CN">置信度校准（RMSCE）</span></span></span></li>
+              <li><span class="t-in"><small><span class="en">Track 2</span><span class="zh" lang="zh-CN">赛道二</span></small><span class="en">Long-form reports</span><span class="zh" lang="zh-CN">长篇报告</span></span><span class="t-arrow" aria-hidden="true">→</span><span class="t-out"><span class="chip chip-n"><span class="en">expert rubrics</span><span class="zh" lang="zh-CN">专家评分细则</span></span><span class="chip chip-n"><span class="en">citation consistency</span><span class="zh" lang="zh-CN">引用一致性</span></span><span class="chip chip-n"><span class="en">source quality</span><span class="zh" lang="zh-CN">来源质量</span></span></span></li>
+            </ul>
+          </figure>
+          <ul class="stats">
+            <li><strong>50+</strong><span class="cap"><span class="en">experts involved</span><span class="zh" lang="zh-CN">位专家参与</span></span></li>
+            <li><strong>40+</strong><span class="cap"><span class="en">financial and academic organizations</span><span class="zh" lang="zh-CN">家金融与学术机构</span></span></li>
+            <li><strong>180</strong><span class="cap"><span class="en">tasks</span><span class="zh" lang="zh-CN">道任务</span></span>
+              <span class="split" aria-hidden="true"><i class="s-pub"></i><i class="s-held"></i></span>
+              <span class="split-key"><span><i class="sw s-pub" aria-hidden="true"></i><span class="en">120 public</span><span class="zh" lang="zh-CN">120 道公开</span></span><span><i class="sw s-held" aria-hidden="true"></i><span class="en">60 held out</span><span class="zh" lang="zh-CN">60 道保留</span></span></span></li>
+          </ul>
+          <div class="prose role">
+            <span class="role-k"><span class="en">My role</span><span class="zh" lang="zh-CN">我的角色</span></span>
+            <p><span class="en">I’m the second author and one of three core authors. I implemented the evaluation toolkit for both tracks, integrated Deep Research clients for OpenAI, Gemini, Qwen and Tavily, ran evaluations of research agents and models, and maintain the open-source code and documentation.</span><span class="zh" lang="zh-CN">我是论文第二作者，也是三位核心作者之一。我实现了两条赛道的评测工具包，接入了 OpenAI、Gemini、Qwen 和 Tavily 的深度研究客户端，评测了多个研究智能体和模型，并维护开源代码和文档。</span></p>
+          </div>
+          <ul class="actions">
+            <li><a class="pill-link" href="https://arxiv.org/abs/2606.17458"><span class="en">Paper on arXiv</span><span class="zh" lang="zh-CN">arXiv 论文</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a class="pill-link" href="https://github.com/DeepFin-Intelligence/ICBCBench"><span class="en">Evaluation code</span><span class="zh" lang="zh-CN">评测代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </article>
+
+        <article class="project reveal" id="iterscholar" aria-labelledby="iterscholar-title">
+          <header class="project-head">
+            <p class="meta"><span class="en">Personal project · Jan–Apr 2026</span><span class="zh" lang="zh-CN">个人项目 · 2026 年 1–4 月</span></p>
+            <h3 id="iterscholar-title">IterScholar</h3>
+            <p class="sub"><span class="en">A deep research agent for computer science literature</span><span class="zh" lang="zh-CN">面向计算机科学文献的深度研究智能体</span></p>
+          </header>
+          <div class="prose">
+            <p><span class="en">Research agents usually append every search result to one growing context, which fills up and collects noise on long searches. IterScholar uses the Think–Report–Action loop from Alibaba Tongyi Lab’s IterResearch: each round, it rewrites a compact report and keeps only that report, the question, and its latest action and result. Its context stays the same size however long the search runs (Fig. 2).</span><span class="zh" lang="zh-CN">研究智能体通常把每次搜索的结果都追加到同一段不断变长的上下文里，搜索一长，上下文就会被填满，还会积累噪声。IterScholar 采用阿里巴巴通义实验室 IterResearch 提出的 Think–Report–Action 循环：每一轮都重写一份精简的报告，只保留这份报告、问题，以及最近一次的动作和结果。无论搜索多长，上下文的大小都保持不变（图 2）。</span></p>
+          </div>
+          <figure class="figure" id="fig-context" data-chart>
+            <div class="fig-head">
+              <span><b><span class="en">Fig. 2</span><span class="zh" lang="zh-CN">图 2</span></b><span class="en">Context size per search step</span><span class="zh" lang="zh-CN">每个搜索步骤的上下文大小</span></span>
+              <span class="fig-step needs-js" data-step aria-hidden="true">step 0 of 24</span>
+            </div>
+            <div class="chart-wrap">
+              <svg class="chart" viewBox="0 0 560 280" role="img" aria-label="Schematic chart. With ReAct, context grows with every search step until it fills the context window. With IterScholar’s Think–Report–Action loop, it stays roughly flat.">
+                <g class="chart-static">
+                  <path class="tick" d="M24 252v4M47.1 252v4M70.1 252v4M93.2 252v4M116.2 252v4M139.3 252v4M162.3 252v4M185.3 252v4M208.4 252v4M231.4 252v4M254.5 252v4M277.5 252v4M300.5 252v4M323.6 252v4M346.6 252v4M369.7 252v4M392.7 252v4M415.8 252v4M438.8 252v4M461.8 252v4M484.9 252v4M507.9 252v4M531 252v4M554 252v4"/>
+                  <path class="axis" d="M1 8V252H554"/>
+                  <path class="limit" d="M1 41.7H554"/>
+                  <text class="label" x="9" y="58.7">context window</text>
+                  <text class="label" text-anchor="end" x="554" y="276">search steps →</text>
+                  <path class="react" d="M1 226.8H24V213.5H47.1V200.3H70.1V187.1H93.2V173.9H116.2V160.7H139.3V147.4H162.3V134.2H185.3V121H208.4V107.8H231.4V94.5H254.5V81.3H277.5V68.1H300.5V54.9H323.6V41.7"/>
+                  <path class="tra" d="M1 214.1H24V209.9H47.1V216.2H70.1V207.8H93.2V212H116.2V218.3H139.3V209.9H162.3V214.1H185.3V207.8H208.4V216.2H231.4V212H254.5V209.9H277.5V218.3H300.5V212H323.6V207.8H346.6V214.1H369.7V216.2H392.7V209.9H415.8V212H438.8V218.3H461.8V209.9H484.9V214.1H507.9V212H531V216.2H554V209.9"/>
+                  <g class="full on"><path class="full-mark" d="M319.1 37.2l9 9m0 -9l-9 9"/><text class="label full-label" text-anchor="end" x="312.6" y="33.7">context full</text></g>
+                  <circle class="dot-tra" r="4.5" cx="554" cy="209.9"/>
+                </g>
+              </svg>
+            </div>
+            <ul class="legend">
+              <li class="l-react"><span class="en">ReAct appends every step: O(n)</span><span class="zh" lang="zh-CN">ReAct 每一步都追加：O(n)</span></li>
+              <li class="l-tra"><span class="en">IterScholar keeps one rewritten report: O(1)</span><span class="zh" lang="zh-CN">IterScholar 只保留一份重写的报告：O(1)</span></li>
+            </ul>
+            <figcaption><span class="en">Schematic, not measured data.</span><span class="zh" lang="zh-CN">示意图，不是实测数据。</span> <button class="linkish needs-js" type="button" data-replay><span class="en">Replay</span><span class="zh" lang="zh-CN">重播</span></button></figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="fig-head"><span><b><span class="en">Fig. 3</span><span class="zh" lang="zh-CN">图 3</span></b><span class="en">One round of <span class="nw">Think–Report–Action</span></span><span class="zh" lang="zh-CN"><span class="nw">Think–Report–Action</span> 的一轮</span></span></div>
+            <ol class="loop-steps">
+              <li><span class="step-k"><span class="step-n">1</span><span class="en">Think</span><span class="zh" lang="zh-CN">思考</span></span><span class="step-v"><span class="en">Weigh the last result and plan the report update and the next action. This reasoning is dropped afterwards.</span><span class="zh" lang="zh-CN">权衡上一步的结果，规划报告的更新和下一步动作。这段推理用完就丢弃。</span></span></li>
+              <li><span class="step-k"><span class="step-n">2</span><span class="en">Report</span><span class="zh" lang="zh-CN">报告</span></span><span class="step-v"><span class="en">Merge the last result into the report, with numbered citations to its sources.</span><span class="zh" lang="zh-CN">把上一步的结果合并进报告，并给来源加上编号引用。</span></span></li>
+              <li><span class="step-k"><span class="step-n">3</span><span class="en">Action</span><span class="zh" lang="zh-CN">动作</span></span><span class="step-v"><span class="en">Call one tool, such as arXiv search, a paper reader or a code sandbox, or finish once the report covers the question.</span><span class="zh" lang="zh-CN">调用一个工具，比如 arXiv 搜索、论文阅读器或代码沙箱；报告足以回答问题时就结束。</span></span></li>
+            </ol>
+            <div class="loop-back" aria-hidden="true"></div>
+            <p class="carry"><span class="en">Carried into the next round:</span><span class="zh" lang="zh-CN">带入下一轮：</span> <span class="chip"><span class="en">the question</span><span class="zh" lang="zh-CN">问题</span></span><span class="chip"><span class="en">the new report</span><span class="zh" lang="zh-CN">新的报告</span></span><span class="chip"><span class="en">this action and its result</span><span class="zh" lang="zh-CN">本次动作及其结果</span></span></p>
+            <figcaption><span class="en">Earlier results survive only in what the report kept.</span><span class="zh" lang="zh-CN">更早的结果，只以报告里保留下来的内容存在。</span></figcaption>
+          </figure>
+          <div class="prose">
+            <p><span class="en">I built CS-DeepSearchQA, a set of 50 multi-hop questions about computer science research constructed from a knowledge graph, and fine-tuned Qwen3.5-35B-A3B with rejection sampling to create IterScholar-CS-35B-A3B. A React, TypeScript and FastAPI interface lets readers follow each step of a search.</span><span class="zh" lang="zh-CN">我构建了 CS-DeepSearchQA：基于知识图谱构造的 50 道计算机科学研究多跳问题。我用拒绝采样微调 Qwen3.5-35B-A3B，得到 IterScholar-CS-35B-A3B。基于 React、TypeScript 和 FastAPI 的界面让读者能逐步查看每一次搜索。</span></p>
+          </div>
+          <ul class="stats">
+            <li><strong>34.0%</strong><span class="cap"><span class="en">accuracy on CS-DeepSearchQA (17/50), second of nine models and agents tested</span><span class="zh" lang="zh-CN">CS-DeepSearchQA 准确率（17/50），在测试的九个模型和智能体中排第二</span></span></li>
+            <li><strong>19.4<span class="to" aria-hidden="true">→</span><span class="sr-only"><span class="en"> to </span><span class="zh" lang="zh-CN"> 降至 </span></span>15.2</strong><span class="cap"><span class="en">average steps on solved questions, base model vs. fine-tuned</span><span class="zh" lang="zh-CN">答对题目的平均步数：基础模型 vs. 微调后</span></span></li>
+            <li><strong>92.0<span class="to" aria-hidden="true">→</span><span class="sr-only"><span class="en"> to </span><span class="zh" lang="zh-CN"> 降至 </span></span>49.7</strong><span class="cap"><span class="en">average steps on failed questions, base model vs. fine-tuned</span><span class="zh" lang="zh-CN">答错题目的平均步数：基础模型 vs. 微调后</span></span></li>
+          </ul>
+          <ul class="actions">
+            <li><a class="pill-link" href="https://github.com/LeonnelTang/CS-DeepResearch"><span class="en">Code on GitHub</span><span class="zh" lang="zh-CN">GitHub 代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="experience" aria-labelledby="experience-title">
+    <div class="section-inner">
+      <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">02</span><span class="zh" lang="zh-CN">贰</span></span><h2 id="experience-title"><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2></header>
+      <ol class="rows reveal">
+        <li>
+          <p class="when"><span class="en">Jul 2025 – Jun 2026</span><span class="zh" lang="zh-CN">2025.07 – 2026.06</span></p>
+          <div>
+            <h3><span class="en">Research Intern</span><span class="zh" lang="zh-CN">研究实习生</span></h3>
+            <p class="where"><span class="en">Big Data &amp; AI Lab, Industrial and Commercial Bank of China · Shanghai</span><span class="zh" lang="zh-CN">中国工商银行大数据与人工智能实验室 · 上海</span></p>
+            <p class="detail"><span class="en">Co-authored ICBCBench and implemented its evaluation toolkit. <a href="#icbcbench">More on ICBCBench</a></span><span class="zh" lang="zh-CN">合著 ICBCBench，并实现了它的评测工具包。<a href="#icbcbench">查看 ICBCBench</a></span></p>
+          </div>
+        </li>
+        <li>
+          <p class="when"><span class="en">Jun 2024 – Jun 2025</span><span class="zh" lang="zh-CN">2024.06 – 2025.06</span></p>
+          <div>
+            <h3><span class="en">Executive President, Student Union</span><span class="zh" lang="zh-CN">学生会执行主席</span></h3>
+            <p class="where"><span class="en">School of Software Engineering, East China Normal University</span><span class="zh" lang="zh-CN">华东师范大学软件工程学院</span></p>
+            <p class="detail"><span class="en">Led a 70+ member team across HR, media and operations that ran campus events throughout the year, and set up exchanges with student organizations at Shanghai Jiao Tong University and East China University of Science and Technology.</span><span class="zh" lang="zh-CN">带领 70 多人的团队，覆盖人事、媒体和运营，全年组织校园活动，并与上海交通大学、华东理工大学的学生组织建立了交流。</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="education" aria-labelledby="education-title">
+    <div class="section-inner">
+      <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">03</span><span class="zh" lang="zh-CN">叁</span></span><h2 id="education-title"><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2></header>
+      <ol class="rows reveal">
+        <li>
+          <p class="when"><span class="en">Sep 2026 – May 2028</span><span class="zh" lang="zh-CN">2026.09 – 2028.05</span></p>
+          <div>
+            <h3><span class="en">New York University</span><span class="zh" lang="zh-CN">纽约大学</span></h3>
+            <p class="where"><span class="en">Tandon School of Engineering · M.S. in Computer Science (expected)</span><span class="zh" lang="zh-CN">Tandon 工程学院 · 计算机科学硕士（在读）</span></p>
+          </div>
+        </li>
+        <li>
+          <p class="when"><span class="en">Sep 2022 – Jun 2026</span><span class="zh" lang="zh-CN">2022.09 – 2026.06</span></p>
+          <div>
+            <h3><span class="en">East China Normal University</span><span class="zh" lang="zh-CN">华东师范大学</span></h3>
+            <p class="where"><span class="en">B.Eng. in Software Engineering</span><span class="zh" lang="zh-CN">软件工程学士</span></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="publications" aria-labelledby="publications-title">
+    <div class="section-inner">
+      <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">04</span><span class="zh" lang="zh-CN">肆</span></span><h2 id="publications-title"><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></h2></header>
+      <article class="pub reveal">
+        <p class="pub-venue"><span class="en">arXiv preprint · 2026</span><span class="zh" lang="zh-CN">arXiv 预印本 · 2026</span></p>
+        <h3 class="pub-title"><a href="https://arxiv.org/abs/2606.17458">ICBCBench: An Industry Consortium Benchmark for Financial Deep Research</a></h3>
+        <p class="pub-authors">Weiya Li, <strong>Zhiwei Tang</strong>, Yizhou He, et al.</p>
+        <ul class="actions">
+          <li><a class="pill-link" href="https://arxiv.org/abs/2606.17458">arXiv:2606.17458 <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li><a class="pill-link" href="https://github.com/DeepFin-Intelligence/ICBCBench"><span class="en">Code</span><span class="zh" lang="zh-CN">代码</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li class="needs-js"><button class="pill-link" type="button" aria-expanded="false" aria-controls="bib" data-bib-toggle>BibTeX <span class="arr" aria-hidden="true">↓</span></button></li>
+        </ul>
+        <div class="bib" id="bib" hidden>
+          <div class="bib-bar">
+            <span>BibTeX</span>
+            <button class="copy" type="button" data-copy-from="#bibtex" data-done="BibTeX copied" data-done-zh="已复制 BibTeX" aria-label="Copy BibTeX" data-zh-label="复制 BibTeX"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+          </div>
+<pre id="bibtex">@article{li2026icbcbench,
+  title   = {ICBCBench: An Industry Consortium Benchmark for Financial Deep Research},
+  author  = {Li, Weiya and Tang, Zhiwei and He, Yizhou and others},
+  journal = {arXiv preprint arXiv:2606.17458},
+  year    = {2026}
+}</pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="off-hours" aria-labelledby="off-hours-title">
+    <div class="section-inner">
+      <header class="section-head reveal"><span class="idx" aria-hidden="true"><span class="en">05</span><span class="zh" lang="zh-CN">伍</span></span><h2 id="off-hours-title"><span class="en">Off hours</span><span class="zh" lang="zh-CN">闲暇</span></h2></header>
+      <p class="off reveal"><span class="en">My playlist is a mix of <em>K-pop</em> and <em>Chinese guofeng</em> music. I also like experimenting in the kitchen, exploring parks and traveling.</span><span class="zh" lang="zh-CN">我的歌单里混着 <em>K-pop</em> 和<em>国风</em>音乐。我也喜欢在厨房里做些新尝试、逛公园，还有旅行。</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="hills" aria-hidden="true">
+    <svg class="far" viewBox="0 0 1200 140" preserveAspectRatio="none" focusable="false"><path d="M0 140V86C70 70 120 34 190 40s110 46 180 40 120-58 200-62 120 52 200 58 130-42 210-46 110 26 160 40 50 6 60 6V140Z"/></svg>
+    <svg class="mid" viewBox="0 0 1200 140" preserveAspectRatio="none" focusable="false"><path d="M0 140V104c90-6 150-36 240-30s150 40 240 34 140-40 230-38 150 38 240 36 160-28 250-22V140Z"/></svg>
+    <svg class="near" viewBox="0 0 1200 140" preserveAspectRatio="none" focusable="false"><path d="M0 140V124c110-4 200-20 320-14s220 22 330 16 200-22 300-18 170 14 250 10V140Z"/></svg>
+  </div>
+  <div class="wrap band-inner">
+    <section id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><span class="en">Contact</span><span class="zh" lang="zh-CN">联系</span></p>
+      <h2 class="contact-title" id="contact-title"><span class="en">I’m looking for internships for Summer 2027.</span><span class="zh" lang="zh-CN">我在寻找 2027 年暑期实习。</span></h2>
+      <div class="mail-row">
+        <a class="mail" href="mailto:tzw20031220@gmail.com">tzw20031220@gmail.com</a>
+        <button class="copy needs-js" type="button" data-copy="tzw20031220@gmail.com" data-done="Email address copied" data-done-zh="已复制邮箱地址" aria-label="Copy email address" data-zh-label="复制邮箱地址"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+      </div>
+      <ul class="band-links">
+        <li><a class="pill-link" href="https://github.com/LeonnelTang">GitHub <span class="arr" aria-hidden="true">↗</span></a></li>
+        <li><a class="pill-link" href="Zhiwei_Tang_Resume.pdf"><span class="en">Résumé (PDF)</span><span class="zh" lang="zh-CN">简历（PDF）</span> <span class="arr" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+    <div class="colophon">
+      <p><span class="en">© 2026 Zhiwei Tang · 汤智伟</span><span class="zh" lang="zh-CN">© 2026 汤智伟 · Zhiwei Tang</span></p>
+      <p><a href="#top"><span class="en">Back to top ↑</span><span class="zh" lang="zh-CN">回到顶部 ↑</span></a></p>
+    </div>
+  </div>
+</footer>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+  // Now card: New York time and weather, how long ago it was updated,
+  // what I'm reading, what I'm listening to (Last.fm) and my latest public GitHub push. Everything re-renders on a language switch.
+  (() => {
+    const card = document.querySelector('.now');
+    if (!card) return;
+    const I = window.i18n;
+    const loc = () => (I.lang() === 'zh' ? 'zh-CN' : 'en-US');
+
+    const clock = card.querySelector('[data-clock]');
+    const tick = () => {
+      clock.textContent = new Intl.DateTimeFormat(loc(), { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(new Date());
+    };
+
+    const ago = (date) => {
+      const rtf = new Intl.RelativeTimeFormat(loc(), { numeric: 'auto' });
+      const sec = (date - Date.now()) / 1000;
+      const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+      for (const [unit, size] of units) if (Math.abs(sec) >= size) return rtf.format(Math.round(sec / size), unit);
+      return I.t('just now', '刚刚');
+    };
+
+    // "Updated" date, shown as "today", "3 days ago"…
+    const updated = card.querySelector('[data-ago]');
+    const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const renderUpdated = () => {
+      const days = Math.round((day(new Date()) - day(new Date(updated.getAttribute('datetime') + 'T00:00'))) / 86400000);
+      if (days >= 0) updated.textContent = new Intl.RelativeTimeFormat(loc(), { numeric: 'auto' }).format(-days, 'day');
+    };
+
+    // Reading: shown only once a book has been written into the row.
+    const reading = card.querySelector('[data-reading]');
+    if (reading && reading.querySelector('dd').textContent.trim()) reading.hidden = false;
+
+    // Today's weather in New York from Open-Meteo (free, no key). Refreshed every 30 minutes.
+    const weatherRow = card.querySelector('[data-weather]');
+    const WMO = {
+      0: ['Clear', '晴'], 1: ['Mostly clear', '晴间多云'], 2: ['Partly cloudy', '多云'], 3: ['Overcast', '阴'],
+      45: ['Fog', '雾'], 48: ['Freezing fog', '冻雾'], 51: ['Light drizzle', '小毛毛雨'], 53: ['Drizzle', '毛毛雨'], 55: ['Heavy drizzle', '大毛毛雨'],
+      56: ['Freezing drizzle', '冻毛毛雨'], 57: ['Freezing drizzle', '冻毛毛雨'], 61: ['Light rain', '小雨'], 63: ['Rain', '中雨'], 65: ['Heavy rain', '大雨'],
+      66: ['Freezing rain', '冻雨'], 67: ['Freezing rain', '冻雨'], 71: ['Light snow', '小雪'], 73: ['Snow', '中雪'], 75: ['Heavy snow', '大雪'], 77: ['Snow grains', '米雪'],
+      80: ['Showers', '阵雨'], 81: ['Showers', '阵雨'], 82: ['Heavy showers', '强阵雨'], 85: ['Snow showers', '阵雪'], 86: ['Heavy snow showers', '强阵雪'],
+      95: ['Thunderstorm', '雷阵雨'], 96: ['Thunderstorm with hail', '雷阵雨伴有冰雹'], 99: ['Thunderstorm with hail', '雷阵雨伴有冰雹'],
+    };
+    let lastWeather = null;
+    const renderWeather = () => {
+      if (!lastWeather || !weatherRow) return;
+      const { code, now, hi, lo } = lastWeather;
+      const [en, zh] = WMO[code] || ['', ''];
+      const c = (v) => Math.round(v);
+      const f = (v) => Math.round((v * 9) / 5 + 32);
+      weatherRow.querySelector('[data-weather-v]').textContent = I.t(
+        `${en ? en + ', ' : ''}${c(now)}°C (${f(now)}°F) · high ${c(hi)}° / low ${c(lo)}°`,
+        `${zh ? zh + ' · ' : ''}${c(now)}°C · 最高 ${c(hi)}° / 最低 ${c(lo)}°`,
+      );
+      weatherRow.hidden = false;
+    };
+    const loadWeather = () => {
+      if (!weatherRow || document.hidden) return;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FNew_York&forecast_days=1')
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => {
+          lastWeather = { code: d.current.weather_code, now: d.current.temperature_2m, hi: d.daily.temperature_2m_max[0], lo: d.daily.temperature_2m_min[0] };
+          renderWeather();
+        })
+        .catch(() => {});
+    };
+
+    // Music from Last.fm (Apple Music plays are synced there by a scrobbler app on the phone).
+    // While the username or API key is empty the row keeps its written text.
+    const LASTFM_USER = 'CokePlease1220';
+    const LASTFM_KEY = 'c8d04f5573607e2d56ad1c3ea1082bb3';
+    const music = card.querySelector('[data-music]');
+    let lastTrack = null;
+    const renderMusic = () => {
+      if (!lastTrack) return;
+      const track = lastTrack;
+      const playing = track['@attr'] && track['@attr'].nowplaying === 'true';
+      const link = document.createElement('a');
+      link.href = track.url;
+      link.textContent = track.name;
+      const parts = [];
+      if (playing) {
+        const eq = document.createElement('span');
+        eq.className = 'eq';
+        eq.setAttribute('aria-hidden', 'true');
+        eq.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
+        parts.push(eq);
+      }
+      parts.push(link, ' — ' + (track.artist['#text'] || track.artist.name || ''));
+      if (!playing && track.date) parts.push(' · ' + ago(new Date(track.date.uts * 1000)));
+      music.querySelector('[data-music-k]').textContent = playing ? I.t('Listening', '在听') : I.t('Last played', '最近在听');
+      music.querySelector('[data-music-v]').replaceChildren(...parts);
+    };
+    if (LASTFM_USER && LASTFM_KEY && music) {
+      const url = 'https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=1'
+        + '&user=' + encodeURIComponent(LASTFM_USER) + '&api_key=' + encodeURIComponent(LASTFM_KEY);
+      const load = () => {
+        if (document.hidden) return;
+        fetch(url)
+          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+          .then((data) => {
+            const list = data.recenttracks && data.recenttracks.track;
+            const track = Array.isArray(list) ? list[0] : list;
+            if (track) { lastTrack = track; renderMusic(); }
+          })
+          .catch(() => {});
+      };
+      load();
+      setInterval(load, 60000);
+      document.addEventListener('visibilitychange', load);
+    }
+
+    // Latest public GitHub push. Kept for ten minutes per visit so reloads don't spend the API limit.
+    const row = card.querySelector('[data-gh]');
+    let lastPush = null;
+    const renderPush = () => {
+      if (!lastPush) return;
+      const link = row.querySelector('[data-gh-repo]');
+      link.textContent = lastPush.repo.split('/').pop();
+      link.href = 'https://github.com/' + lastPush.repo;
+      const when = row.querySelector('[data-gh-when]');
+      when.textContent = ago(new Date(lastPush.at));
+      when.title = new Date(lastPush.at).toLocaleString(loc());
+      row.hidden = false;
+    };
+    const loadPush = () => {
+      const KEY = 'gh-push';
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (cached && Date.now() - cached.saved < 10 * 60000) { lastPush = cached.push; renderPush(); return; }
+      } catch (e) {}
+      fetch('https://api.github.com/users/LeonnelTang/events/public?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((events) => {
+          const ev = events.find((e) => e.type === 'PushEvent');
+          lastPush = ev ? { repo: ev.repo.name, at: ev.created_at } : null;
+          try { sessionStorage.setItem(KEY, JSON.stringify({ saved: Date.now(), push: lastPush })); } catch (e) {}
+          renderPush();
+        })
+        .catch(() => {});
+    };
+
+    const renderAll = () => { tick(); renderUpdated(); renderMusic(); renderPush(); renderWeather(); };
+    renderAll();
+    setInterval(tick, 15000);
+    loadPush();
+    loadWeather();
+    setInterval(loadWeather, 30 * 60000);
+    document.addEventListener('langchange', renderAll);
+  })();
+</script>
+
+<script>
+  // Life photos: one card per photo in a sideways strip that moves on by one card every few seconds,
+  // wrapping back to the start. Swipe, scroll, arrow buttons and keyboard all work.
+  // It stops while hovered or focused, while the tab is hidden, after the visitor moves it themselves,
+  // when paused, and by default for reduced motion.
+  (() => {
+    const box = document.querySelector('[data-photos]');
+    const listEl = document.getElementById('photo-list');
+    if (!box || !listEl) return;
+    let photos = [];
+    try { photos = JSON.parse(listEl.textContent).filter((p) => p && p.src); } catch (e) { return; }
+    if (!photos.length) return;
+    const I = window.i18n;
+    const reel = box.querySelector('[data-reel]');
+    for (let i = photos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
+    const alt = (p) => I.t(p.en || '', p.zh || p.en || '');
+    const blank = reel.querySelector('.snap-blank');
+    const slides = photos.map((photo, i) => {
+      const li = document.createElement('li');
+      li.className = 'snap';
+      if (blank) li.appendChild(blank.cloneNode(true));
+      const img = document.createElement('img');
+      img.decoding = 'async';
+      if (i > 2) img.loading = 'lazy';
+      img.alt = alt(photo);
+      img.style.objectPosition = photo.pos || '50% 35%';
+      img.addEventListener('load', () => li.classList.add('has-photo'));
+      img.src = photo.src;
+      li.appendChild(img);
+      return { li, img, photo };
+    });
+    reel.replaceChildren(...slides.map((s) => s.li));
+
+    const controls = box.querySelector('.reel-controls');
+    const prev = box.querySelector('[data-reel-prev]');
+    const next = box.querySelector('[data-reel-next]');
+    const pauseBtn = box.querySelector('[data-reel-pause]');
+    const count = box.querySelector('[data-reel-count]');
+    const step = () => {
+      const first = slides[0].li;
+      return first.getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap || 12);
+    };
+    const atEnd = () => reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 4;
+    const index = () => Math.round(reel.scrollLeft / step());
+    const sync = () => {
+      reel.classList.toggle('at-end', atEnd());
+      if (count) count.textContent = `${Math.min(index() + 1, slides.length)} / ${slides.length}`;
+    };
+    const go = (dir) => {
+      if (dir > 0 && atEnd()) reel.scrollTo({ left: 0 });
+      else if (dir < 0 && reel.scrollLeft <= 4) reel.scrollTo({ left: reel.scrollWidth });
+      else reel.scrollBy({ left: dir * step() });
+    };
+
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let held = false;
+    let restUntil = 0;
+    const label = () => {
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? I.t('Play photos', '播放照片') : I.t('Pause photos', '暂停照片'));
+      prev.setAttribute('aria-label', I.t('Previous photo', '上一张'));
+      next.setAttribute('aria-label', I.t('Next photo', '下一张'));
+    };
+    const rest = () => { restUntil = Date.now() + 8000; };
+    controls.hidden = slides.length < 2;
+    label();
+    sync();
+    reel.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    addEventListener('resize', sync);
+    prev.addEventListener('click', () => { rest(); go(-1); });
+    next.addEventListener('click', () => { rest(); go(1); });
+    pauseBtn.addEventListener('click', () => { paused = !paused; label(); });
+    reel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rest(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    ['pointerdown', 'wheel', 'touchstart'].forEach((t) => reel.addEventListener(t, rest, { passive: true }));
+    box.addEventListener('pointerenter', () => { held = true; });
+    box.addEventListener('pointerleave', () => { held = false; });
+    box.addEventListener('focusin', () => { held = true; });
+    box.addEventListener('focusout', () => { held = false; });
+    document.addEventListener('langchange', () => { label(); slides.forEach(({ img, photo }) => { img.alt = alt(photo); }); });
+    setInterval(() => {
+      if (paused || held || document.hidden || Date.now() < restUntil || reel.scrollWidth <= reel.clientWidth) return;
+      go(1);
+    }, 3500);
+  })();
+</script>
+<script>
+  // Reveal blocks as they scroll in. Kept separate so nothing else can stop it.
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('can-reveal')) return;
+    const items = [...document.querySelectorAll('.reveal')];
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => io.observe(el));
+    addEventListener('beforeprint', () => items.forEach((el) => el.classList.add('is-in')));
+  })();
+  // Number each part of a revealed block so CSS can stagger it, and count the stats up when they appear.
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('can-reveal')) return;
+    for (const group of document.querySelectorAll('.tracks, .loop-steps, .carry, .stats, .actions, .rows')) {
+      [...group.children].filter((el) => el.matches('li, .chip')).forEach((el, i) => el.style.setProperty('--i', i));
+    }
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const count = (strong) => {
+      const nodes = [];
+      const walk = document.createTreeWalker(strong, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('.sr-only') && /\d/.test(walk.currentNode.data)) nodes.push(walk.currentNode);
+      const parts = nodes.map((node) => {
+        const text = node.data;
+        const nums = [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => ({ at: m.index, str: m[0], val: parseFloat(m[0]), dec: (m[0].split('.')[1] || '').length }));
+        return { node, text, nums };
+      });
+      strong.setAttribute('aria-label', strong.textContent.trim());
+      const start = performance.now();
+      const DUR = 1400;
+      const frame = (now) => {
+        const t = Math.min(1, (now - start) / DUR);
+        for (const { node, text, nums } of parts) {
+          let out = '', last = 0;
+          for (const n of nums) {
+            out += text.slice(last, n.at) + (t === 1 ? n.str : (n.val * ease(t)).toFixed(n.dec));
+            last = n.at + n.str.length;
+          }
+          node.data = out + text.slice(last);
+        }
+        if (t < 1) requestAnimationFrame(frame); else strong.removeAttribute('aria-label');
+      };
+      requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        entry.target.querySelectorAll('strong').forEach((el, i) => setTimeout(() => count(el), 250 + i * 90));
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.stats').forEach((el) => io.observe(el));
+  })();
+</script>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const live = document.getElementById('live');
+    const say = (message) => {
+      if (!live) return;
+      live.textContent = '';
+      setTimeout(() => { live.textContent = message; }, 30);
+    };
+
+    // Header hairline and the current section in the nav.
+    const header = document.querySelector('.site-header');
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const sections = [...document.querySelectorAll('main section[id], #contact')];
+    let queued = false;
+    let lockUntil = 0;
+    const setActive = (id) => links.forEach((a) => {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const update = () => {
+      queued = false;
+      if (header) header.classList.toggle('is-stuck', scrollY > 4);
+      if (performance.now() < lockUntil) return;
+      let current = '';
+      for (const s of sections) if (s.getBoundingClientRect().top <= 140) current = s.id;
+      if (innerHeight + scrollY >= root.scrollHeight - 4) current = 'contact';
+      setActive(current);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    // A clicked section stays highlighted while the smooth scroll runs.
+    links.forEach((a) => a.addEventListener('click', () => {
+      setActive(a.hash.slice(1));
+      lockUntil = performance.now() + 1000;
+    }));
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+
+    // Light / dark toggle. Follows the system until the visitor picks one.
+    const toggle = document.querySelector('.theme-toggle');
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+    const mode = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+    const syncTheme = () => {
+      const m = mode();
+      if (toggle) {
+        toggle.dataset.mode = m;
+        toggle.setAttribute('aria-label', m === 'dark' ? i18n.t('Switch to light theme', '切换到浅色') : i18n.t('Switch to dark theme', '切换到深色'));
+      }
+      if (root.dataset.theme) {
+        const bg = getComputedStyle(root).getPropertyValue('--paper').trim();
+        metas.forEach((meta) => meta.setAttribute('content', bg));
+      }
+    };
+    if (toggle) toggle.addEventListener('click', () => {
+      const next = mode() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncTheme();
+    });
+    if (dark.addEventListener) dark.addEventListener('change', syncTheme);
+    document.addEventListener('langchange', syncTheme);
+    syncTheme();
+    // English / 中文 toggle.
+    const langBtn = document.querySelector('[data-lang-toggle]');
+    if (langBtn) langBtn.addEventListener('click', () => {
+      i18n.set(i18n.lang() === 'zh' ? 'en' : 'zh');
+      say(i18n.t('Switched to English', '已切换到中文'));
+    });
+
+    // Copy buttons (email address, BibTeX).
+    const copyText = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+        return ok;
+      }
+    };
+    document.querySelectorAll('[data-copy], [data-copy-from]').forEach((btn) => {
+      const label = btn.querySelector('span');
+      const idle = () => i18n.t('Copy', '复制');
+      if (label) label.textContent = idle();
+      document.addEventListener('langchange', () => { if (label) label.textContent = idle(); });
+      let timer = 0;
+      btn.addEventListener('click', async () => {
+        const source = btn.dataset.copyFrom ? document.querySelector(btn.dataset.copyFrom) : null;
+        const ok = await copyText(source ? source.textContent.trim() : btn.dataset.copy);
+        const failed = i18n.t('Copy failed', '复制失败');
+        if (label) label.textContent = ok ? i18n.t('Copied', '已复制') : failed;
+        say(ok ? i18n.t(btn.dataset.done || 'Copied', btn.dataset.doneZh || '已复制') : failed);
+        clearTimeout(timer);
+        timer = setTimeout(() => { if (label) label.textContent = idle(); }, 1800);
+      });
+    });
+
+    // BibTeX panel.
+    const bibToggle = document.querySelector('[data-bib-toggle]');
+    const bib = document.getElementById('bib');
+    if (bibToggle && bib) bibToggle.addEventListener('click', () => {
+      const open = bibToggle.getAttribute('aria-expanded') === 'true';
+      bibToggle.setAttribute('aria-expanded', String(!open));
+      bib.hidden = open;
+    });
+  })();
+</script>
+<script>
+  // Fig. 2: schematic of context size per search step, drawn at the figure's real pixel size.
+  (() => {
+    const fig = document.querySelector('[data-chart]');
+    const wrap = fig && fig.querySelector('.chart-wrap');
+    const svg = wrap && wrap.querySelector('svg');
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const STEPS = 24;   // search steps shown
+    const FULL = 14;    // step at which the ReAct context fills the window
+    const LIMIT = 100;  // context window (arbitrary units)
+    const TOP = 116;    // headroom above the window
+    const react = Array.from({ length: FULL + 1 }, (_, i) => 12 + ((LIMIT - 12) * i) / FULL);
+    const tra = [0, 2, -1, 3, 1, -2, 2, 0, 3, -1, 1, 2, -2, 1, 3, 0, -1, 2, 1, -2, 2, 0, 1, -1, 2].map((d) => 18 + d);
+    const add = (tag, cls, parent = svg) => {
+      const node = document.createElementNS(NS, tag);
+      node.setAttribute('class', cls);
+      parent.appendChild(node);
+      return node;
+    };
+    const ticks = add('path', 'tick');
+    const axis = add('path', 'axis');
+    const limit = add('path', 'limit');
+    const limitLabel = add('text', 'label');
+    const stepsLabel = add('text', 'label');
+    stepsLabel.setAttribute('text-anchor', 'end');
+    const playhead = add('path', 'playhead');
+    const reactLine = add('path', 'react');
+    const traLine = add('path', 'tra');
+    const full = add('g', 'full');
+    const fullMark = add('path', 'full-mark', full);
+    const fullLabel = add('text', 'label full-label', full);
+    fullLabel.setAttribute('text-anchor', 'end');
+    const reactDot = add('circle', 'dot-react');
+    const traDot = add('circle', 'dot-tra');
+    reactDot.setAttribute('r', '4');
+    traDot.setAttribute('r', '4.5');
+    const stepOut = fig.querySelector('[data-step]');
+    const replay = fig.querySelector('[data-replay]');
+
+    const pad = { l: 1, r: 6, t: 8, b: 28 };
+    let W = 0;
+    let H = 0;
+    let p = 0;
+    let raf = 0;
+    const X = (i) => pad.l + ((W - pad.l - pad.r) * i) / STEPS;
+    const Y = (c) => pad.t + (H - pad.t - pad.b) * (1 - c / TOP);
+    const r = (n) => Math.round(n * 10) / 10;
+    // Step-after line through vals, cut off at fractional step upTo.
+    const stairs = (vals, upTo) => {
+      const end = Math.min(upTo, vals.length - 1);
+      const whole = Math.floor(end);
+      let d = `M${r(X(0))} ${r(Y(vals[0]))}`;
+      for (let i = 1; i <= whole; i++) d += `H${r(X(i))}V${r(Y(vals[i]))}`;
+      if (end > whole) d += `H${r(X(end))}`;
+      return d;
+    };
+    const layout = () => {
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const y0 = r(Y(0));
+      const yl = r(Y(LIMIT));
+      axis.setAttribute('d', `M${r(X(0))} ${r(Y(TOP))}V${y0}H${r(X(STEPS))}`);
+      let t = '';
+      for (let i = 1; i <= STEPS; i++) t += `M${r(X(i))} ${y0}v4`;
+      ticks.setAttribute('d', t);
+      limit.setAttribute('d', `M${r(X(0))} ${yl}H${r(X(STEPS))}`);
+      limitLabel.setAttribute('x', r(X(0) + 8));
+      limitLabel.setAttribute('y', r(yl + 17));
+      stepsLabel.setAttribute('x', r(X(STEPS)));
+      stepsLabel.setAttribute('y', H - 4);
+      const fx = r(X(FULL));
+      fullMark.setAttribute('d', `M${fx - 4.5} ${yl - 4.5}l9 9m0 -9l-9 9`);
+      fullLabel.setAttribute('x', fx - 11);
+      fullLabel.setAttribute('y', r(yl - 8));
+    };
+    const draw = () => {
+      if (!W || !H) return;
+      const step = Math.floor(p);
+      reactLine.setAttribute('d', stairs(react, p));
+      traLine.setAttribute('d', stairs(tra, p));
+      reactDot.setAttribute('cx', r(X(Math.min(p, FULL))));
+      reactDot.setAttribute('cy', r(Y(react[Math.min(step, FULL)])));
+      traDot.setAttribute('cx', r(X(p)));
+      traDot.setAttribute('cy', r(Y(tra[Math.min(step, STEPS)])));
+      const filled = p >= FULL;
+      reactDot.style.opacity = filled ? '0' : '1';
+      full.classList.toggle('on', filled);
+      playhead.setAttribute('d', `M${r(X(p))} ${r(Y(TOP))}V${r(Y(0))}`);
+      playhead.style.opacity = p > 0 && p < STEPS ? '1' : '0';
+      if (stepOut) stepOut.textContent = i18n.t(`step ${step} of ${STEPS}`, `第 ${step} / ${STEPS} 步`);
+    };
+    const measure = () => {
+      const box = wrap.getBoundingClientRect();
+      W = Math.round(box.width);
+      H = Math.round(box.height);
+      if (W && H) { layout(); draw(); }
+    };
+    const DURATION = 6500;
+    const play = () => {
+      cancelAnimationFrame(raf);
+      let start = 0;
+      p = 0;
+      draw();
+      const tick = (now) => {
+        if (!start) start = now;
+        p = Math.min(STEPS, ((now - start) / DURATION) * STEPS);
+        draw();
+        if (p < STEPS) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    const finish = () => { cancelAnimationFrame(raf); p = STEPS; draw(); };
+
+    const ariaEn = svg.getAttribute('aria-label');
+    const ariaZh = '示意图。使用 ReAct 时，上下文随每个搜索步骤增长，直到填满上下文窗口；使用 IterScholar 的 Think–Report–Action 循环时，上下文大致保持不变。';
+    const setLabels = () => {
+      limitLabel.textContent = i18n.t('context window', '上下文窗口');
+      stepsLabel.textContent = i18n.t('search steps →', '搜索步数 →');
+      fullLabel.textContent = i18n.t('context full', '上下文已满');
+      svg.setAttribute('aria-label', i18n.t(ariaEn, ariaZh));
+      draw();
+    };
+    setLabels();
+    document.addEventListener('langchange', setLabels);
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(wrap);
+    else addEventListener('resize', measure);
+    addEventListener('beforeprint', finish);
+    if (replay) replay.addEventListener('click', play);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (replay) replay.hidden = true;
+      finish();
+      return;
+    }
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      setTimeout(play, 400);
+    }, { threshold: 0.4 });
+    io.observe(fig);
+  })();
+</script>
+</body>
+</html>
