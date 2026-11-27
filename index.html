@@ -943,7 +943,7 @@
       weatherRow.hidden = false;
     };
     const loadWeather = () => {
-      if (!weatherRow || document.hidden) return;
+      if (!weatherRow || (document.hidden && lastWeather)) return;
       fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FNew_York&forecast_days=1')
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((d) => {
@@ -1034,6 +1034,7 @@
     loadPush();
     loadWeather();
     setInterval(loadWeather, 30 * 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !lastWeather) loadWeather(); });
     document.addEventListener('langchange', renderAll);
   })();
 </script>
