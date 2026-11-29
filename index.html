@@ -12,6 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zhiwei Tang — Research agents &amp; evaluation">
 <meta property="og:description" content="M.S. Computer Science student at NYU building deep research agents and benchmarks for evaluating them.">
+<meta property="og:url" content="https://zhi-wei-tang.github.io/">
+<meta property="og:image" content="https://zhi-wei-tang.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zhiwei Tang — M.S. Computer Science, New York University">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zhi-wei-tang.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23c23a22'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='8' fill='none' stroke='%23f5f1e8' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Kaiti SC,STKaiti,KaiTi,Songti SC,serif' font-size='34' text-anchor='middle' fill='%23f5f1e8'%3E%E6%B1%A4%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,7 +215,22 @@
   .nav a[aria-current="true"] { color: var(--ink); }
   .nav a[aria-current="true"]::after { transform: scale(1); }
   .tools { display: flex; align-items: center; gap: 8px; }
-  @media (max-width: 899px) { .nav { display: none; } .tools { margin-left: auto; } }
+  .icon-btn.menu-toggle { display: none; }
+  .menu-toggle .i-close, .menu-toggle[aria-expanded="true"] .i-menu { display: none; }
+  .menu-toggle[aria-expanded="true"] .i-close { display: block; }
+  /* Below 900px the section links move into a panel under the header, opened by the menu button. */
+  @media (max-width: 899px) {
+    .tools { margin-left: auto; }
+    .icon-btn.menu-toggle { display: inline-grid; }
+    .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 4px var(--gutter) 12px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+    .nav.is-open { display: block; }
+    .nav ul { flex-direction: column; gap: 0; max-width: var(--max); margin: 0 auto; }
+    .nav li + li { border-top: 1px solid var(--rule); }
+    .nav a { padding: 14px 2px; border-radius: 0; font-size: 16px; }
+    .nav a:hover { background: transparent; }
+    .nav a::after { bottom: 50%; left: auto; right: 4px; width: 6px; height: 6px; margin: 0 0 -3px; }
+  }
+  @media (max-width: 480px) { .bar { gap: 12px; } .tools { gap: 6px; } }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 500 15px/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
@@ -592,7 +614,7 @@
       <svg class="seal" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="seal-bg" x="1" y="1" width="62" height="62" rx="12"/><rect class="seal-line" x="6.5" y="6.5" width="51" height="51" rx="7.5"/><text class="seal-char" x="32" y="33">汤</text></svg>
       <span><span class="en">Zhiwei Tang</span><span class="zh" lang="zh-CN">汤智伟</span></span>
     </a>
-    <nav class="nav" aria-label="Sections" data-zh-label="栏目">
+    <nav class="nav" id="site-nav" aria-label="Sections" data-zh-label="栏目">
       <ul>
         <li><a href="#work"><span class="en">Work</span><span class="zh" lang="zh-CN">作品</span></a></li>
         <li><a href="#experience"><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></a></li>
@@ -608,6 +630,10 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
       </button>
       <a class="btn btn-sm" href="Zhiwei_Tang_Resume.pdf"><span class="en">Résumé</span><span class="zh" lang="zh-CN">简历</span></a>
+      <button class="icon-btn menu-toggle needs-js" type="button" aria-label="Menu" data-zh-label="菜单" aria-expanded="false" aria-controls="site-nav">
+        <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14M5 15.5h14"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -919,6 +945,30 @@
   <button class="lightbox-close" type="button" data-lb-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </dialog>
 <p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+  // Small-screen menu: the button opens the section links as a panel under the header.
+  // It closes on a link click, Escape, a click outside, or when the window grows past the breakpoint.
+  (() => {
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('site-nav');
+    if (!btn || !nav) return;
+    const set = (open) => {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    const isOpen = () => nav.classList.contains('is-open');
+    btn.addEventListener('click', () => set(!isOpen()));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) set(false);
+    });
+    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  })();
+</script>
 
 <script>
   // Now card: New York time and weather, how long ago it was updated,
